@@ -27,7 +27,7 @@ h2{font:700 20px/1.2 -apple-system,system-ui;margin:26px 0 8px}
 .tile:active{transform:scale(.98)}
 .tile .ico{font-size:30px;line-height:1}.tile b{font-size:16px;line-height:1.2}.tile small{color:var(--dim);font-size:13px}
 .top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.back{border:0;background:none;color:var(--ember);font:600 17px -apple-system,system-ui;padding:6px 0}
+.back{border:0;background:none;color:var(--ember);font:600 18px -apple-system,system-ui;padding:12px 16px 12px 0;min-height:44px}
 .card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;margin:0 0 10px}
 input,textarea,select{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;padding:11px 12px;outline:none}
 textarea{min-height:90px;resize:vertical}
@@ -41,11 +41,11 @@ label{display:block;font-size:13.5px;color:var(--dim);margin:10px 0 4px}
 .list .item{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
 .list .item:first-child{border-top:0}
 .item .grow{flex:1;min-width:0}.item .meta{color:var(--dim);font-size:13.5px}
-.x{border:0;background:none;color:var(--dim);font-size:20px;padding:0 4px}
+.x{border:0;background:none;color:var(--dim);font-size:20px;min-width:44px;min-height:44px;margin:-8px -8px -8px 4px}
 .chk{width:24px;height:24px;flex:0 0 24px;accent-color:var(--ember)}
 .done-text{text-decoration:line-through;color:var(--dim)}
 .pill{display:inline-block;border-radius:999px;padding:3px 9px;font-size:12.5px;font-weight:700}
-.pill.due{background:#fde3e3;color:#b42318}.pill.soon{background:#fff1d6;color:#8a5300}.pill.ok{background:#e3f4ea;color:var(--good)}
+.pill.due{background:#fde3e3;color:#b42318}.pill.soon{background:#fff1d6;color:#8a5300}.pill.new{background:#eef1f5;color:var(--dim)}.pill.ok{background:#e3f4ea;color:var(--good)}
 .win{border-color:var(--good);background:#f0faf4}
 .talkwrap{display:flex;flex-direction:column;align-items:center;margin:4px 0 6px}
 .rec{width:132px;height:132px;border-radius:50%;border:0;background:var(--ember);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:800 16px/1.1 -apple-system,system-ui;box-shadow:0 8px 22px rgba(191,87,0,.35)}
@@ -112,7 +112,7 @@ function render(){
 function home(){
   return `<div class="kicker">Hook 'em</div><h1>Seth's <em>App</em></h1>
   <div class="tiles">${TILES.map(t=>`<button class="tile" onclick="go('${t[0]}')"><span class="ico">${t[1]}</span><b>${t[2]}</b><small>${t[3]}</small></button>`).join('')}</div>
-  <div class="foot">Everything you save stays on this phone. <a href="#backup" style="color:var(--ember)">Back it up</a><br>Want something changed? Text Amber.</div>`;
+  <div class="foot">Everything you save stays on this phone. <a href="#backup" style="color:var(--ember);display:inline-block;padding:10px 6px;font-weight:600">Back it up</a><br>Want something changed? Text Amber.</div>`;
 }
 
 // ---------- talk button (big round one) ----------
@@ -205,7 +205,7 @@ function calc(){
 }
 
 // ---------- house ----------
-function dueInfo(u){if(!u.last)return{cls:'due',txt:'Never logged'};const next=new Date(u.last);next.setDate(next.getDate()+Number(u.days));const d=Math.round((next-new Date(today()))/864e5);
+function dueInfo(u){if(!u.last)return{cls:'new',txt:'Not logged yet'};const next=new Date(u.last);next.setDate(next.getDate()+Number(u.days));const d=Math.round((next-new Date(today()))/864e5);
   return d<0?{cls:'due',txt:`${-d} days overdue`}:d<=14?{cls:'soon',txt:d===0?'Due today':`Due in ${d} days`}:{cls:'ok',txt:'Due '+next.toLocaleDateString(undefined,{month:'short',day:'numeric'})}}
 function house(){
   const up=S.upkeep.slice().sort((a,b)=>{const f=u=>u.last?new Date(u.last).getTime()+u.days*864e5:0;return f(a)-f(b)});
@@ -214,7 +214,7 @@ function house(){
   <div class="card list">${up.map(u=>{const d=dueInfo(u);return `<div class="item"><div class="grow"><b>${esc(u.name)}</b><div class="meta">every ${u.days} days${u.last?' · last '+new Date(u.last+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):''}</div><span class="pill ${d.cls}">${d.txt}</span></div><button class="btn small" onclick="S.upkeep.find(x=>x.id==='${u.id}').last=today();save();render()">Done</button><button class="x" onclick="if(confirm('Remove ${esc(u.name).replace(/'/g,'')}?')){S.upkeep=S.upkeep.filter(x=>x.id!=='${u.id}');save();render()}">✕</button></div>`}).join('')}</div>
   <div class="card"><div class="row"><input id="uname" placeholder="Add one (gutters, pest spray…)"><input id="udays" inputmode="numeric" placeholder="Every __ days" style="max-width:130px"></div><button class="btn wide" onclick="const n=$('#uname').value.trim(),d=parseInt($('#udays').value);if(n&&d>0){S.upkeep.push({id:uid(),name:n,days:d,last:''});save();render()}">Add</button></div>
   <h2>Projects</h2>
-  <div class="card list">${S.projects.length?S.projects.map(p=>`<div class="item"><input type="checkbox" class="chk" ${p.done?'checked':''} onchange="S.projects.find(x=>x.id==='${p.id}').done=this.checked;save();render()"><div class="grow ${p.done?'done-text':''}">${esc(p.t)}</div><button class="x" onclick="S.projects=S.projects.filter(x=>x.id!=='${p.id}');save();render()">✕</button></div>`).join(''):'<div class="empty">No projects yet.</div>'}</div>
+  <div class="card list">${S.projects.length?S.projects.map(p=>`<div class="item"><input type="checkbox" class="chk" ${p.done?'checked':''} onchange="S.projects.find(x=>x.id==='${p.id}').done=this.checked;save();render()"><div class="grow ${p.done?'done-text':''}">${esc(p.t)}</div><button class="x" onclick="if(confirm('Remove this project?')){S.projects=S.projects.filter(x=>x.id!=='${p.id}');save();render()}">✕</button></div>`).join(''):'<div class="empty">No projects yet.</div>'}</div>
   <div class="row"><input id="pnew" placeholder="Fix the front door latch"><button class="btn" style="flex:0 0 auto" onclick="const t=$('#pnew').value.trim();if(t){S.projects.push({id:uid(),t,done:false});save();render()}">Add</button></div>
   <h2>Model numbers and measurements</h2><p class="sub">AC unit, filter sizes, water heater, window sizes, paint colors. Saves as you type.</p>
   <textarea id="hnotes" style="min-height:160px" placeholder="Return filter: 20x25x1&#10;Condenser model: …" oninput="S.houseNotes=this.value;save()">${esc(S.houseNotes)}</textarea>`;
@@ -249,11 +249,11 @@ function hvac(){
   return header('Ask about HVAC')+`<p class="sub">Tap the circle and ask it like you'd ask a buddy. Then pick where to ask.</p>
   ${talkHTML('hq','')}
   <textarea id="hq" style="min-height:90px" placeholder="Goodman heat pump, short cycling in heat mode, R-410A, what do I check first?" oninput="hvacLinks()"></textarea>
-  <div class="links" id="hlinks"></div>
+  <div class="links" id="hlinks"></div><p class="sub" id="hhint" style="margin-top:8px">The Ask buttons show up once your question is in the box.</p>
   <h2>Asked before</h2><div class="card list">${S.hvac.length?S.hvac.slice(0,15).map((p,i)=>`<div class="item"><div class="grow" onclick="$('#hq').value=${JSON.stringify(p).replace(/"/g,'&quot;')};hvacLinks()">${esc(p)}</div><button class="x" onclick="S.hvac.splice(${i},1);save();render()">✕</button></div>`).join(''):'<div class="empty">Nothing yet.</div>'}</div>`;
 }
 function hvacLinks(){const q=$('#hq').value.trim();const full=HVAC_PRE+q;
-  $('#hlinks').innerHTML=q?[['Ask Claude','https://claude.ai/new?q='+encodeURIComponent(full)],['Ask ChatGPT','https://chatgpt.com/?q='+encodeURIComponent(full)],['Search YouTube','https://www.youtube.com/results?search_query='+encodeURIComponent(q)],['Search Google','https://www.google.com/search?q='+encodeURIComponent(q)]].map(([n,u])=>`<a class="btn ${n.startsWith('Ask')?'':'ghost'} small" href="${u}" target="_blank" rel="noopener" onclick="rememberHvac()">${n}</a>`).join(''):''}
+  $('#hhint').hidden=!!q;$('#hlinks').innerHTML=q?[['Ask Claude','https://claude.ai/new?q='+encodeURIComponent(full)],['Ask ChatGPT','https://chatgpt.com/?q='+encodeURIComponent(full)],['Search YouTube','https://www.youtube.com/results?search_query='+encodeURIComponent(q)],['Search Google','https://www.google.com/search?q='+encodeURIComponent(q)]].map(([n,u])=>`<a class="btn ${n.startsWith('Ask')?'':'ghost'} small" href="${u}" target="_blank" rel="noopener" onclick="rememberHvac()">${n}</a>`).join(''):''}
 function rememberHvac(){const q=$('#hq').value.trim();if(!q)return;S.hvac=[q,...S.hvac.filter(x=>x!==q)].slice(0,40);save()}
 
 // ---------- longhorns ----------
@@ -275,7 +275,7 @@ async function loadHorns(){
 
 // ---------- wish list ----------
 function wish(){
-  return header('Wish list')+`<div class="card list">${S.wish.length?S.wish.map(w=>`<div class="item"><div class="grow"><b>${esc(w.t)}</b><div class="meta">${w.price?'$'+esc(w.price):''}${w.note?(w.price?' · ':'')+esc(w.note):''}${w.url?' · <a href="'+esc(w.url)+'" target="_blank" rel="noopener" style="color:var(--ember)">link</a>':''}</div></div><button class="x" onclick="S.wish=S.wish.filter(x=>x.id!=='${w.id}');save();render()">✕</button></div>`).join(''):'<div class="empty">Nothing on it yet.</div>'}</div>
+  return header('Wish list')+`<div class="card list">${S.wish.length?S.wish.map(w=>`<div class="item"><div class="grow"><b>${esc(w.t)}</b><div class="meta">${w.price?'$'+esc(w.price):''}${w.note?(w.price?' · ':'')+esc(w.note):''}${w.url?' · <a href="'+esc(w.url)+'" target="_blank" rel="noopener" style="color:var(--ember)">link</a>':''}</div></div><button class="x" onclick="if(confirm('Take this off your list?')){S.wish=S.wish.filter(x=>x.id!=='${w.id}');save();render()}">✕</button></div>`).join(''):'<div class="empty">Nothing on it yet.</div>'}</div>
   <div class="card"><label>What is it</label><input id="wt" placeholder="Meat slicer blade sharpener">
   <div class="row"><div><label>About how much</label><input id="wp" inputmode="decimal" placeholder="$"></div><div><label>Size, color, model</label><input id="wn"></div></div>
   <label>Link (optional)</label><input id="wu" inputmode="url" placeholder="https://">

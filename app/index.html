@@ -3,296 +3,238 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Seth's App">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="The Pit">
 <meta name="theme-color" content="#bf5700">
-<meta property="og:title" content="Seth's App">
-<meta property="og:description" content="Recipes, dinners, prices, house upkeep, parts, HVAC, Longhorns and your wish list.">
-<meta property="og:image" content="https://ambercross-333.github.io/seth-build/card.png">
-<meta name="twitter:card" content="summary">
-<link rel="apple-touch-icon" href="../card.png">
-<title>Seth's App</title>
+<meta property="og:title" content="The Pit">
+<meta property="og:description" content="Seth's own app: dinners, prices, house projects, parts and HVAC.">
+<meta property="og:image" content="https://ambercross-333.github.io/seth-build/app/icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>The Pit</title>
 <style>
-:root{color-scheme:light;--bg:#f5f7fa;--card:#fff;--line:#d9dfe7;--ink:#14202e;--dim:#5b6878;--ember:#bf5700;--on:#fbefe6;--good:#1d7a46}
+:root{--bg:#f5f7fa;--card:#fff;--line:#d9dfe7;--ink:#14202e;--dim:#5b6878;--ember:#bf5700;--on:#fbefe6;--red:#d42c2c;--ok:#2e7d4f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;min-height:100vh}
-main{max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) max(4vw,16px) 120px}
-.kicker{font:600 12px/1 ui-monospace,SFMono-Regular,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ember)}
-h1{font:800 34px/1.05 -apple-system,"SF Pro Display",system-ui;margin:8px 0 18px;letter-spacing:-.02em}
-h1 em{font-style:normal;color:var(--ember)}
-h2{font:700 20px/1.2 -apple-system,system-ui;margin:26px 0 8px}
-.sub{color:var(--dim);font-size:15px;margin:0 0 12px}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 14px;text-align:left;font:inherit;color:var(--ink);min-height:108px;display:flex;flex-direction:column;gap:6px}
-.tile:active{transform:scale(.98)}
-.tile .ico{font-size:30px;line-height:1}.tile b{font-size:16px;line-height:1.2}.tile small{color:var(--dim);font-size:13px}
-.top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.back{border:0;background:none;color:var(--ember);font:600 18px -apple-system,system-ui;padding:12px 16px 12px 0;min-height:44px}
-.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;margin:0 0 10px}
-input,textarea,select{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;padding:11px 12px;outline:none}
-textarea{min-height:90px;resize:vertical}
-input:focus,textarea:focus,select:focus{border-color:var(--ember)}
-label{display:block;font-size:13.5px;color:var(--dim);margin:10px 0 4px}
-.btn{display:inline-block;border:0;border-radius:12px;padding:12px 16px;font:700 16px/1 -apple-system,system-ui;background:var(--ember);color:#fff;text-decoration:none;text-align:center}
-.btn.ghost{background:transparent;color:var(--ember);border:1.5px solid var(--ember)}
-.btn.small{padding:8px 11px;font-size:14px}
-.btn.wide{display:block;width:100%;margin-top:10px}
-.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
-.list .item{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
-.list .item:first-child{border-top:0}
-.item .grow{flex:1;min-width:0}.item .meta{color:var(--dim);font-size:13.5px}
-.x{border:0;background:none;color:var(--dim);font-size:20px;min-width:44px;min-height:44px;margin:-8px -8px -8px 4px}
-.chk{width:24px;height:24px;flex:0 0 24px;accent-color:var(--ember)}
-.done-text{text-decoration:line-through;color:var(--dim)}
-.pill{display:inline-block;border-radius:999px;padding:3px 9px;font-size:12.5px;font-weight:700}
-.pill.due{background:#fde3e3;color:#b42318}.pill.soon{background:#fff1d6;color:#8a5300}.pill.new{background:#eef1f5;color:var(--dim)}.pill.ok{background:#e3f4ea;color:var(--good)}
-.win{border-color:var(--good);background:#f0faf4}
-.talkwrap{display:flex;flex-direction:column;align-items:center;margin:4px 0 6px}
-.rec{width:132px;height:132px;border-radius:50%;border:0;background:var(--ember);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:800 16px/1.1 -apple-system,system-ui;box-shadow:0 8px 22px rgba(191,87,0,.35)}
-.rec .mic{font-size:46px;line-height:1}.rec:active{transform:scale(.97)}
-.rec.on{background:#d42c2c;animation:p 1.6s ease-in-out infinite}
-@keyframes p{0%,100%{box-shadow:0 0 0 0 rgba(212,44,44,.45)}50%{box-shadow:0 0 0 22px rgba(212,44,44,0)}}
-.clock{font:700 18px/1 ui-monospace,monospace;color:#d42c2c;margin-top:10px;min-height:18px}
-.heard{color:var(--dim);font-style:italic;font-size:15px;min-height:1.2em;text-align:center}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+header{background:var(--ember);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 14px) 18px 14px}
+header h1{margin:0;font:800 30px/1 -apple-system,system-ui;letter-spacing:-.02em}
+header p{margin:4px 0 0;opacity:.9;font-size:15px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font:600 15px/1 -apple-system,system-ui;color:var(--ink)}
+nav button[aria-selected=true]{background:var(--ember);border-color:var(--ember);color:#fff}
+main{max-width:560px;margin:0 auto;padding:16px 16px calc(130px + env(safe-area-inset-bottom))}
+section[hidden]{display:none}
+h2{font:800 23px/1.15 -apple-system,system-ui;margin:4px 0 4px}
+.sub{color:var(--dim);font-size:15px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
+input,textarea,select{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}
+input:focus,textarea:focus{border-color:var(--ember)}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{min-width:0}
+.btn{border:0;border-radius:12px;padding:12px 14px;font:700 16px/1 -apple-system,system-ui;background:var(--ember);color:#fff;white-space:nowrap}
+.btn.ghost{background:#fff;color:var(--ember);border:1.5px solid var(--ember)}
+.btn.small{padding:8px 10px;font-size:14px}
+.list{list-style:none;margin:10px 0 0;padding:0}
+.list li{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.list li .t{flex:1}
+.list li.done .t{text-decoration:line-through;color:var(--dim)}
+.x{border:0;background:none;color:var(--dim);font-size:20px;padding:0 4px}
+.chk{width:26px;height:26px;flex:none;border-radius:50%;border:2px solid var(--line);background:#fff;color:transparent;font-size:14px}
+li.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
+.day{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center;margin:0 0 8px}
+.day b{font-size:15px;color:var(--dim)}
 .links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.game{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.game:first-child{border-top:0}
-.kicker+.game{border-top:0}.game>span{text-align:right;flex:0 0 auto;max-width:58%}.W{color:var(--good);font-weight:800}.L{color:#b42318;font-weight:800}
-.empty{color:var(--dim);font-size:15px;padding:6px 0}
-.foot{margin-top:30px;text-align:center;color:var(--dim);font-size:13px}
-[hidden]{display:none!important}
-</style></head><body>
-<main id="app"></main>
+.links a{display:block;text-align:center;text-decoration:none;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 8px;color:var(--ink);font-weight:600;font-size:15px}
+.item{display:grid;grid-template-columns:1.3fr 1fr 1fr .9fr;gap:6px;margin:0 0 8px}
+.res{font-size:15px;color:var(--dim);margin-top:4px}
+.best{color:var(--ok);font-weight:700}
+.due{font-size:14px;color:var(--dim)}
+.due.late{color:var(--red);font-weight:700}
+.talkbar{position:fixed;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;padding:10px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(0deg,var(--bg) 70%,transparent);pointer-events:none}
+.rec{pointer-events:auto;width:88px;height:88px;border-radius:50%;border:0;background:var(--ember);color:#fff;font-size:38px;box-shadow:0 8px 22px rgba(191,87,0,.35)}
+.rec.on{background:var(--red);animation:p 1.6s ease-in-out infinite}
+@keyframes p{0%,100%{box-shadow:0 0 0 0 rgba(212,44,44,.45)}50%{box-shadow:0 0 0 22px rgba(212,44,44,0)}}
+.talkhint{pointer-events:none;font-size:13.5px;color:var(--dim);margin-top:6px;text-align:center;padding:0 20px}
+.heard{position:fixed;left:16px;right:16px;bottom:150px;background:#fff;border:1.5px dashed var(--ember);border-radius:14px;padding:10px 12px;font-size:16px}
+</style>
+</head><body>
+<header><h1>The Pit</h1><p>Seth's app. Tap the round button at the bottom and just talk.</p></header>
+<nav id="tabs">
+  <button data-tab="dinners" aria-selected="true">🍽️ Dinners</button>
+  <button data-tab="cheaper" aria-selected="false">🏷️ Cheaper?</button>
+  <button data-tab="house" aria-selected="false">🛠️ House</button>
+  <button data-tab="parts" aria-selected="false">🔩 Parts</button>
+  <button data-tab="hvac" aria-selected="false">❄️ HVAC</button>
+</nav>
+<main>
+<section id="dinners">
+  <h2>This week's dinners</h2>
+  <p class="sub">Say or type what you're cooking each night. Groceries go on the list below.</p>
+  <div class="card" id="days"></div>
+  <div class="card">
+    <b>Grocery list</b>
+    <div class="row" style="margin-top:8px"><input id="gIn" placeholder="Add an item (say &quot;carrots and celery&quot;)"><button class="btn" id="gAdd">Add</button></div>
+    <ul class="list" id="gList"></ul>
+    <div class="row" style="margin-top:10px"><a class="btn" id="gText" style="flex:1;text-align:center;text-decoration:none">Text the list to Amber</a><button class="btn ghost small" id="gClear">Clear checked</button></div>
+  </div>
+</section>
+
+<section id="cheaper" hidden>
+  <h2>Is it actually cheaper?</h2>
+  <p class="sub">Put in the price and the size of each one. It works out the price per unit and marks the cheapest.</p>
+  <div class="card">
+    <div class="item" style="font-size:13px;color:var(--dim)"><span>Which</span><span>Price $</span><span>Size</span><span>Unit</span></div>
+    <div id="items"></div>
+    <button class="btn ghost small" id="addItem">+ Another one</button>
+    <div class="res" id="cRes"></div>
+  </div>
+  <div class="card">
+    <b>Look it up</b>
+    <div class="row" style="margin-top:8px"><input id="shopQ" placeholder="What are you buying?"></div>
+    <div class="links" id="shopLinks"></div>
+  </div>
+</section>
+
+<section id="house" hidden>
+  <h2>House projects and upkeep</h2>
+  <p class="sub">Projects to do, things that come due again, and the numbers you'll need later.</p>
+  <div class="card">
+    <b>Projects</b>
+    <div class="row" style="margin-top:8px"><input id="pIn" placeholder="New project"><button class="btn" id="pAdd">Add</button></div>
+    <ul class="list" id="pList"></ul>
+  </div>
+  <div class="card">
+    <b>Upkeep</b>
+    <div class="row" style="margin-top:8px"><input id="uIn" placeholder="Like: AC filter"><input id="uDays" type="number" inputmode="numeric" placeholder="Every __ days" style="max-width:130px"><button class="btn" id="uAdd">Add</button></div>
+    <ul class="list" id="uList"></ul>
+  </div>
+  <div class="card">
+    <b>Model numbers and measurements</b>
+    <textarea id="notes" rows="6" placeholder="Water heater model, filter size 20x25x1, fridge model..."></textarea>
+  </div>
+</section>
+
+<section id="parts" hidden>
+  <h2>Find it at a parts warehouse</h2>
+  <p class="sub">Say the part or the model number, then tap a supply house.</p>
+  <div class="card">
+    <input id="partQ" placeholder="Part or model number">
+    <div class="links" id="partLinks"></div>
+  </div>
+  <div class="card"><b>Parts I've looked up</b><ul class="list" id="partHist"></ul></div>
+</section>
+
+<section id="hvac" hidden>
+  <h2>Ask anything about HVAC</h2>
+  <p class="sub">Ask it like you'd ask a buddy on the job. It opens the answer in Claude or ChatGPT.</p>
+  <div class="card">
+    <textarea id="hvacQ" rows="4" placeholder="Like: Carrier 25HCE heat pump, ice on the outdoor coil, what should I check first?"></textarea>
+    <div class="links" id="hvacLinks"></div>
+  </div>
+  <div class="card"><b>Saved answers and notes</b><textarea id="hvacNotes" rows="6" placeholder="Paste anything worth keeping"></textarea></div>
+</section>
+</main>
+<div class="heard" id="heard" hidden></div>
+<div class="talkbar"><button class="rec" id="rec" aria-label="Talk">🎙️</button><div class="talkhint" id="talkHint">Tap the box you want, then tap the button and talk</div></div>
+
 <script>
-// ---------- storage (on this phone only) ----------
-const KEY='seth-app-v1';
-const DEF={recipes:[],week:{},groceryDone:{},compare:[{n:'',p:'',q:'',u:'oz'},{n:'',p:'',q:'',u:'oz'}],
-  upkeep:[
-    {id:'u1',name:'Change the AC filter',days:90,last:''},
-    {id:'u2',name:'Flush the AC condensate line',days:90,last:''},
-    {id:'u3',name:'Test smoke detectors',days:30,last:''},
-    {id:'u4',name:'Smoke detector batteries',days:365,last:''},
-    {id:'u5',name:'Flush the water heater',days:365,last:''},
-    {id:'u6',name:'Clean the dryer vent',days:365,last:''},
-    {id:'u7',name:'Fridge water filter',days:180,last:''}],
-  projects:[],houseNotes:'',parts:[],hvac:[],wish:[]};
-let S;try{S=Object.assign(structuredClone(DEF),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=structuredClone(DEF)}
+const $=id=>document.getElementById(id);
+const KEY='the-pit-v1';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+S=Object.assign({days:{},groceries:[],items:[{n:'',p:'',s:'',u:'oz'},{n:'',p:'',s:'',u:'oz'}],projects:[],upkeep:[],notes:'',parts:[],hvacNotes:'',tab:'dinners'},S||{});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const AMBER='+15128553563';
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uid=()=>Math.random().toString(36).slice(2,9);
-const today=()=>new Date().toISOString().slice(0,10);
-const sms=body=>'sms:'+AMBER+'&body='+encodeURIComponent(body);
-const app=$('#app');
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+const enc=encodeURIComponent;
 
-const TILES=[
- ['recipes','📖','Recipe box','Save the ones you like'],
- ['dinners','🍽️',"This week's dinners",'Plan it, get the grocery list'],
- ['cheaper','🏷️','Is it actually cheaper?','Price per unit, side by side'],
- ['house','🛠️','House upkeep','Filters, projects, model numbers'],
- ['parts','🔩','Find a part','Supply houses and stores'],
- ['hvac','❄️','Ask about HVAC','Say it like you would to a buddy'],
- ['longhorns','🤘','Longhorns','Next game and scores'],
- ['wish','🎁','Wish list','So the family knows'],
-];
+// tabs
+function showTab(t){S.tab=t;save();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==t);window.scrollTo(0,0)}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 
-function go(v){location.hash=v||''}
-window.addEventListener('hashchange',()=>render());
+// generic checklist
+function checklist(ul,arr,extra){ul.replaceChildren();arr.forEach((it,i)=>{const li=el('li',it.done?'done':'');const c=el('button','chk','✓');c.onclick=()=>{it.done=!it.done;save();render()};
+  const t=el('span','t',it.t);const x=el('button','x','×');x.onclick=()=>{arr.splice(i,1);save();render()};li.append(c,t);if(extra)extra(li,it);li.append(x);ul.append(li)})}
+function splitItems(v){return v.split(/,| and |\n/i).map(s=>s.trim()).filter(Boolean)}
 
-function header(title){return `<div class="top"><button class="back" onclick="go('')">‹ Home</button></div><h1>${title}</h1>`}
+// dinners
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+DAYS.forEach(d=>{const r=el('div','day');const inp=el('input');inp.placeholder='What\'s for dinner?';inp.value=S.days[d]||'';inp.oninput=()=>{S.days[d]=inp.value;save()};r.append(el('b',null,d),inp);$('days').append(r)});
+function addGroc(){splitItems($('gIn').value).forEach(t=>S.groceries.push({t,done:false}));$('gIn').value='';save();render()}
+$('gAdd').onclick=addGroc;$('gIn').onkeydown=e=>{if(e.key==='Enter')addGroc()};
+$('gClear').onclick=()=>{S.groceries=S.groceries.filter(g=>!g.done);save();render()};
+
+// cheaper
+const UNITS=['oz','lb','fl oz','gal','ct','sq ft','ft'];const TO_OZ={oz:1,lb:16};
+function renderItems(){$('items').replaceChildren();S.items.forEach((it,i)=>{const r=el('div','item');
+  const n=el('input');n.placeholder=i?'Costco':'HEB';n.value=it.n;n.oninput=()=>{it.n=n.value;save();calc()};
+  const p=el('input');p.inputMode='decimal';p.placeholder='4.99';p.value=it.p;p.oninput=()=>{it.p=p.value;save();calc()};
+  const s=el('input');s.inputMode='decimal';s.placeholder='16';s.value=it.s;s.oninput=()=>{it.s=s.value;save();calc()};
+  const u=el('select');UNITS.forEach(x=>{const o=el('option',null,x);if(x===it.u)o.selected=true;u.append(o)});u.onchange=()=>{it.u=u.value;save();calc()};
+  r.append(n,p,s,u);$('items').append(r)});calc()}
+function calc(){const rows=S.items.map((it,i)=>{const p=parseFloat(it.p),s=parseFloat(it.s);if(!(p>0&&s>0))return null;
+  const base=TO_OZ[it.u]?'oz':it.u;const amt=TO_OZ[it.u]?s*TO_OZ[it.u]:s;return{i,name:it.n||('Option '+(i+1)),per:p/amt,base}}).filter(Boolean);
+  const out=$('cRes');out.replaceChildren();if(!rows.length){out.textContent='Fill in a price and a size.';return}
+  const bases=new Set(rows.map(r=>r.base));const min=Math.min(...rows.map(r=>r.per));
+  rows.forEach(r=>{const d=el('div',bases.size===1&&r.per===min&&rows.length>1?'best':'',`${r.name}: $${r.per.toFixed(r.per<1?3:2)} per ${r.base}`+(bases.size===1&&r.per===min&&rows.length>1?'  ← cheapest':''));out.append(d)});
+  if(bases.size>1)out.append(el('div',null,'Pick the same kind of unit on each to compare.'))}
+$('addItem').onclick=()=>{S.items.push({n:'',p:'',s:'',u:S.items[0]?.u||'oz'});save();renderItems()};
+function shopLinks(){const q=$('shopQ').value.trim();const L=[['HEB','https://www.heb.com/search?q='+enc(q)],['Costco','https://www.costco.com/s?keyword='+enc(q)],['Walmart','https://www.walmart.com/search?q='+enc(q)],['Google prices','https://www.google.com/search?tbm=shop&q='+enc(q)]];
+  $('shopLinks').replaceChildren(...L.map(([t,u])=>{const a=el('a',null,t);a.href=u;a.target='_blank';a.rel='noopener';return a}))}
+$('shopQ').oninput=shopLinks;
+
+// house
+function addProj(){const v=$('pIn').value.trim();if(!v)return;S.projects.push({t:v,done:false});$('pIn').value='';save();render()}
+$('pAdd').onclick=addProj;$('pIn').onkeydown=e=>{if(e.key==='Enter')addProj()};
+function addUp(){const t=$('uIn').value.trim(),d=parseInt($('uDays').value,10);if(!t||!(d>0))return;S.upkeep.push({t,every:d,last:Date.now()});$('uIn').value='';$('uDays').value='';save();render()}
+$('uAdd').onclick=addUp;
+function renderUpkeep(){const ul=$('uList');ul.replaceChildren();S.upkeep.forEach((u,i)=>{const li=el('li');const left=Math.round((u.last+u.every*864e5-Date.now())/864e5);
+  const t=el('span','t');t.append(el('div',null,u.t),el('div','due'+(left<0?' late':''),left<0?`${-left} days overdue (every ${u.every} days)`:left===0?'Due today':`Due in ${left} days (every ${u.every} days)`));
+  const did=el('button','btn small','Did it');did.onclick=()=>{u.last=Date.now();save();render()};const x=el('button','x','×');x.onclick=()=>{S.upkeep.splice(i,1);save();render()};li.append(t,did,x);ul.append(li)})}
+$('notes').value=S.notes;$('notes').oninput=()=>{S.notes=$('notes').value;save()};
+
+// parts
+const HOUSES=[['Johnstone Supply','johnstonesupply.com'],['Ferguson','ferguson.com'],['Carrier Enterprise','carrierenterprise.com'],['Lennox PROs','lennoxpros.com'],['Grainger','grainger.com'],['RepairClinic','repairclinic.com']];
+function partLinks(){const q=$('partQ').value.trim();$('partLinks').replaceChildren(...HOUSES.map(([t,d])=>{const a=el('a',null,t);a.href='https://www.google.com/search?q='+enc('site:'+d+' '+q);a.target='_blank';a.rel='noopener';
+  a.onclick=()=>{if(q&&!S.parts.some(p=>p.t===q)){S.parts.unshift({t:q});S.parts=S.parts.slice(0,30);save();render()}};return a}),
+  Object.assign(el('a',null,'Near Kyle, in stock'),{href:'https://www.google.com/search?q='+enc(q+' in stock near Kyle TX'),target:'_blank',rel:'noopener'}))}
+$('partQ').oninput=partLinks;
+
+// hvac
+function hvacLinks(){const q=$('hvacQ').value.trim();const p='I work in HVAC. '+q;$('hvacLinks').replaceChildren(
+  Object.assign(el('a',null,'Ask Claude'),{href:'https://claude.ai/new?q='+enc(p),target:'_blank',rel:'noopener'}),
+  Object.assign(el('a',null,'Ask ChatGPT'),{href:'https://chatgpt.com/?q='+enc(p),target:'_blank',rel:'noopener'}),
+  Object.assign(el('a',null,'Search it'),{href:'https://www.google.com/search?q='+enc(q),target:'_blank',rel:'noopener'}),
+  Object.assign(el('a',null,'YouTube'),{href:'https://www.youtube.com/results?search_query='+enc(q),target:'_blank',rel:'noopener'}))}
+$('hvacQ').oninput=hvacLinks;$('hvacNotes').value=S.hvacNotes;$('hvacNotes').oninput=()=>{S.hvacNotes=$('hvacNotes').value;save()};
 
 function render(){
-  stopTalk();
-  const v=location.hash.slice(1);
-  const f=VIEWS[v]||home;
-  app.innerHTML=f();window.scrollTo(0,0);
-  (AFTER[v]||(()=>{}))();
+  checklist($('gList'),S.groceries);
+  const body='HEB list:\n'+S.groceries.filter(g=>!g.done).map(g=>'- '+g.t).join('\n');$('gText').href='sms:+15128553563&body='+enc(body);
+  checklist($('pList'),S.projects);renderUpkeep();
+  $('partHist').replaceChildren(...S.parts.map(p=>{const li=el('li');const t=el('span','t',p.t);t.onclick=()=>{$('partQ').value=p.t;partLinks()};li.append(t);return li}));
 }
 
-function home(){
-  return `<div class="kicker">Hook 'em</div><h1>Seth's <em>App</em></h1>
-  <div class="tiles">${TILES.map(t=>`<button class="tile" onclick="go('${t[0]}')"><span class="ico">${t[1]}</span><b>${t[2]}</b><small>${t[3]}</small></button>`).join('')}</div>
-  <div class="foot">Everything you save stays on this phone. <a href="#backup" style="color:var(--ember);display:inline-block;padding:10px 6px;font-weight:600">Back it up</a><br>Want something changed? Text Amber.</div>`;
-}
-
-// ---------- talk button (big round one) ----------
+// talk: fills the box he tapped last (or the one for this tab)
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-let rec=null,want=false,tick=null,talkTarget=null;
-function talkHTML(target,hint){return `<div class="talkwrap"><button class="rec" id="talk" type="button" onclick="toggleTalk('${target}')"><span class="mic">🎙️</span><span id="talkLabel">Tap to talk</span></button><div class="clock" id="clock"></div></div><div class="heard" id="heard">${esc(hint||'')}</div>`}
-function setOn(v){const t=$('#talk');if(!t)return;t.classList.toggle('on',v);$('#talkLabel').textContent=v?'Tap when done':'Tap to talk';clearInterval(tick);
-  if(v){const t0=Date.now();tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);const c=$('#clock');if(c)c.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},500)}else{const c=$('#clock');if(c)c.textContent=''}}
-function stopTalk(){want=false;try{rec&&rec.stop()}catch(e){}clearInterval(tick)}
-function toggleTalk(target){
-  const box=document.getElementById(target);
-  if(!SR){$('#heard').textContent='Tap the box, then the 🎙️ on your keyboard and talk.';box.focus();return}
-  if(want){stopTalk();setOn(false);return}
-  talkTarget=box;want=true;
-  const start=()=>{rec=new SR();rec.lang='en-US';rec.continuous=true;rec.interimResults=true;
-    rec.onresult=ev=>{let interim='';for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];if(r.isFinal){const t=r[0].transcript.trim();talkTarget.value=(talkTarget.value.trim()?talkTarget.value.trim()+' ':'')+t;talkTarget.dispatchEvent(new Event('input'))}else interim+=r[0].transcript}$('#heard').textContent=interim};
-    rec.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){want=false;setOn(false);$('#heard').textContent='The mic is off for this page. Tap the box, then the 🎙️ on your keyboard.'}};
-    rec.onend=()=>{if(want){try{start()}catch(e){want=false;setOn(false)}}else setOn(false)};
-    rec.start()};
-  try{start();setOn(true)}catch(e){want=false;setOn(false)}
-}
+let lastBox=null,rec=null,want=false;
+document.addEventListener('focusin',e=>{if(e.target.matches('input:not([type=number]),textarea'))lastBox=e.target});
+const DEFAULT={dinners:'gIn',cheaper:'shopQ',house:'pIn',parts:'partQ',hvac:'hvacQ'};
+function target(){const t=lastBox&&!lastBox.closest('section').hidden?lastBox:$(DEFAULT[S.tab]);return t}
+function said(text){const t=target();t.value=(t.value.trim()?t.value.trim()+' ':'')+text.trim();t.dispatchEvent(new Event('input'))}
+function setOn(v){$('rec').classList.toggle('on',v);$('talkHint').textContent=v?'Listening. Tap again when you\'re done.':'Tap the box you want, then tap the button and talk';if(!v)$('heard').hidden=true}
+$('rec').onclick=()=>{
+  if(!SR){const t=target();t.focus();$('talkHint').textContent='Tap the 🎙️ on your keyboard and talk';return}
+  if(want){want=false;try{rec.stop()}catch(e){}setOn(false);return}
+  rec=new SR();rec.lang='en-US';rec.continuous=true;rec.interimResults=true;
+  rec.onresult=ev=>{let interim='';for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];if(r.isFinal)said(r[0].transcript);else interim+=r[0].transcript}$('heard').hidden=!interim;$('heard').textContent=interim};
+  rec.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){want=false;setOn(false);target().focus();$('talkHint').textContent='Mic is off for this page. Tap the 🎙️ on your keyboard instead.'}};
+  rec.onend=()=>{if(want){try{rec.start()}catch(e){want=false;setOn(false)}}else setOn(false)};
+  want=true;try{rec.start();setOn(true)}catch(e){want=false;setOn(false)}
+};
+// when he stops talking into the grocery or project box, add it
+$('rec').addEventListener('click',()=>{if(!want){const t=target();if(t.id==='gIn'&&t.value.trim())addGroc();if(t.id==='pIn'&&t.value.trim())addProj()}});
 
-// ---------- recipes ----------
-function recipes(){
-  const list=S.recipes.slice().sort((a,b)=>a.name.localeCompare(b.name));
-  return header('Recipe box')+`
-  <input id="rq" placeholder="Search your recipes" oninput="filterRecipes()">
-  <div class="card list" id="rlist" style="margin-top:10px">${list.length?list.map(r=>`<div class="item" data-n="${esc((r.name+' '+r.ing).toLowerCase())}"><div class="grow"><b>${esc(r.name)}</b><div class="meta">${r.ing?r.ing.split('\n').filter(Boolean).length+' ingredients':''}${r.url?' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener" style="color:var(--ember)">open recipe</a>':''}</div></div><button class="btn small ghost" onclick="go('recipe/${r.id}')">View</button></div>`).join(''):'<div class="empty">No recipes yet. Add your first one below.</div>'}</div>
-  <h2>Add a recipe</h2>
-  <div class="card">
-   <label>Link (paste it from Safari or a text)</label><input id="rurl" inputmode="url" placeholder="https://">
-   <label>Name</label><input id="rname" placeholder="Teriyaki chicken">
-   <label>Ingredients, one per line (used for the grocery list)</label><textarea id="ring" placeholder="2 lb chicken thighs&#10;1 cup teriyaki sauce"></textarea>
-   <label>Your notes (temps, times, what to change)</label><textarea id="rnotes"></textarea>
-   <button class="btn wide" onclick="addRecipe()">Save recipe</button>
-  </div>`;
-}
-function filterRecipes(){const q=$('#rq').value.toLowerCase();document.querySelectorAll('#rlist .item').forEach(i=>i.hidden=q&&!i.dataset.n.includes(q))}
-function nameFromUrl(u){try{const p=new URL(u).pathname.split('/').filter(Boolean).pop()||'';return p.replace(/[-_]+/g,' ').replace(/\.\w+$/,'').replace(/\b\w/g,c=>c.toUpperCase())}catch(e){return ''}}
-function addRecipe(){const url=$('#rurl').value.trim();let name=$('#rname').value.trim()||nameFromUrl(url);if(!name){alert('Give it a name or a link');return}
-  S.recipes.push({id:uid(),name,url,ing:$('#ring').value.trim(),notes:$('#rnotes').value.trim()});save();render()}
-function recipeView(id){const r=S.recipes.find(x=>x.id===id);if(!r)return header('Recipe')+'<div class="empty">Not found.</div>';
-  return `<div class="top"><button class="back" onclick="go('recipes')">‹ Recipes</button></div><h1>${esc(r.name)}</h1>
-  ${r.url?`<a class="btn wide" href="${esc(r.url)}" target="_blank" rel="noopener">Open the recipe</a>`:''}
-  <div class="card" style="margin-top:12px"><label>Name</label><input id="ename" value="${esc(r.name)}">
-  <label>Link</label><input id="eurl" value="${esc(r.url)}">
-  <label>Ingredients, one per line</label><textarea id="eing" style="min-height:140px">${esc(r.ing)}</textarea>
-  <label>Notes</label><textarea id="enotes">${esc(r.notes)}</textarea>
-  <button class="btn wide" onclick="saveRecipe('${r.id}')">Save changes</button>
-  <button class="btn ghost wide" onclick="go('dinners')">Put it on this week's dinners</button>
-  <button class="btn ghost wide" style="color:#b42318;border-color:#b42318" onclick="if(confirm('Delete this recipe?')){S.recipes=S.recipes.filter(x=>x.id!=='${r.id}');save();go('recipes')}">Delete</button></div>`}
-function saveRecipe(id){const r=S.recipes.find(x=>x.id===id);r.name=$('#ename').value.trim()||r.name;r.url=$('#eurl').value.trim();r.ing=$('#eing').value.trim();r.notes=$('#enotes').value.trim();save();go('recipes')}
-
-// ---------- dinners ----------
-const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-function dinners(){
-  const opts=id=>`<option value="">(nothing planned)</option>`+S.recipes.map(r=>`<option value="r:${r.id}" ${S.week[id]==='r:'+r.id?'selected':''}>${esc(r.name)}</option>`).join('')+`<option value="eat-out" ${S.week[id]==='eat-out'?'selected':''}>Eating out</option><option value="left" ${S.week[id]==='left'?'selected':''}>Leftovers</option>`;
-  const g=groceryItems();
-  return header("This week's dinners")+`
-  ${S.recipes.length?'':'<div class="card empty">Save a few recipes in the Recipe box first, then pick them here.</div>'}
-  <div class="card">${DAYS.map(d=>`<label>${d}</label><select onchange="S.week['${d}']=this.value;S.groceryDone={};save();render()">${opts(d)}</select>`).join('')}</div>
-  <h2>Grocery list</h2><p class="sub">Everything the planned recipes need. Tick what you already have.</p>
-  <div class="card list">${g.length?g.map((x,i)=>`<div class="item"><input type="checkbox" class="chk" ${S.groceryDone[x]?'checked':''} onchange="S.groceryDone[${JSON.stringify(x).replace(/"/g,'&quot;')}]=this.checked;save();render()"><div class="grow ${S.groceryDone[x]?'done-text':''}">${esc(x)}</div></div>`).join(''):'<div class="empty">Nothing yet.</div>'}</div>
-  ${g.length?`<a class="btn wide" href="${sms('Groceries for this week:\n'+g.filter(x=>!S.groceryDone[x]).map(x=>'- '+x).join('\n'))}">Text the list to Amber</a>`:''}
-  <button class="btn ghost wide" onclick="if(confirm('Clear the whole week?')){S.week={};S.groceryDone={};save();render()}">Start a new week</button>`;
-}
-function groceryItems(){const out=[];for(const d of DAYS){const v=S.week[d]||'';if(v.startsWith('r:')){const r=S.recipes.find(x=>x.id===v.slice(2));if(r)r.ing.split('\n').map(s=>s.trim()).filter(Boolean).forEach(s=>{if(!out.includes(s))out.push(s)})}}return out}
-
-// ---------- cheaper ----------
-const UNITS={oz:['wt',1],lb:['wt',16],g:['wt',0.035274],kg:['wt',35.274],'fl oz':['vol',1],gal:['vol',128],qt:['vol',32],L:['vol',33.814],ml:['vol',0.033814],ct:['ct',1]};
-function cheaper(){
-  const rows=S.compare;
-  return header('Is it actually cheaper?')+`<p class="sub">Put in the price and size off each shelf tag. It works out the price per unit and tells you which wins.</p>
-  ${rows.map((r,i)=>`<div class="card" id="c${i}"><div class="row"><input placeholder="Which one (HEB, Costco, brand)" value="${esc(r.n)}" oninput="S.compare[${i}].n=this.value;save();calc()"><button class="x" onclick="S.compare.splice(${i},1);save();render()" ${rows.length<=2?'hidden':''}>✕</button></div>
-   <div class="row" style="margin-top:8px"><input inputmode="decimal" placeholder="Price $" value="${esc(r.p)}" oninput="S.compare[${i}].p=this.value;save();calc()"><input inputmode="decimal" placeholder="Size" value="${esc(r.q)}" oninput="S.compare[${i}].q=this.value;save();calc()">
-   <select onchange="S.compare[${i}].u=this.value;save();calc()">${Object.keys(UNITS).map(u=>`<option ${r.u===u?'selected':''}>${u}</option>`).join('')}</select></div>
-   <div class="meta" id="r${i}" style="margin-top:8px;font-weight:600"></div></div>`).join('')}
-  <div id="verdict" class="card" style="font-weight:700"></div>
-  <div class="row"><button class="btn ghost" onclick="S.compare.push({n:'',p:'',q:'',u:S.compare[0].u});save();render()">Add another</button><button class="btn ghost" onclick="S.compare=structuredClone(DEF.compare);save();render()">Clear</button></div>`;
-}
-function calc(){
-  const res=S.compare.map((r,i)=>{const p=parseFloat(r.p),q=parseFloat(r.q),u=UNITS[r.u];if(!(p>0&&q>0))return null;return{i,kind:u[0],per:p/(q*u[1]),name:r.n||('Option '+(i+1))}});
-  const base={wt:'oz',vol:'fl oz',ct:'each'};
-  res.forEach((x,i)=>{const el=$('#r'+i);document.getElementById('c'+i).classList.remove('win');if(el)el.textContent=x?`$${x.per.toFixed(x.per<1?3:2)} per ${base[x.kind]}`:''});
-  const ok=res.filter(Boolean),v=$('#verdict');
-  if(ok.length<2){v.textContent='Fill in at least two to compare.';return}
-  const kinds=new Set(ok.map(x=>x.kind));if(kinds.size>1){v.textContent="Those sizes don't match up (weight vs. liquid vs. count). Use the same kind of unit for each.";return}
-  ok.sort((a,b)=>a.per-b.per);const w=ok[0],n=ok[1];document.getElementById('c'+w.i).classList.add('win');
-  const pct=((n.per-w.per)/n.per*100);v.textContent=pct<0.5?"They're the same price per unit.":`${w.name} is cheaper, by ${pct.toFixed(0)}% per ${base[w.kind]}.`;
-}
-
-// ---------- house ----------
-function dueInfo(u){if(!u.last)return{cls:'new',txt:'Not logged yet'};const next=new Date(u.last);next.setDate(next.getDate()+Number(u.days));const d=Math.round((next-new Date(today()))/864e5);
-  return d<0?{cls:'due',txt:`${-d} days overdue`}:d<=14?{cls:'soon',txt:d===0?'Due today':`Due in ${d} days`}:{cls:'ok',txt:'Due '+next.toLocaleDateString(undefined,{month:'short',day:'numeric'})}}
-function house(){
-  const up=S.upkeep.slice().sort((a,b)=>{const f=u=>u.last?new Date(u.last).getTime()+u.days*864e5:0;return f(a)-f(b)});
-  return header('House upkeep')+`
-  <h2>Upkeep</h2><p class="sub">Tap Done when you do it. It counts down to the next one.</p>
-  <div class="card list">${up.map(u=>{const d=dueInfo(u);return `<div class="item"><div class="grow"><b>${esc(u.name)}</b><div class="meta">every ${u.days} days${u.last?' · last '+new Date(u.last+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):''}</div><span class="pill ${d.cls}">${d.txt}</span></div><button class="btn small" onclick="S.upkeep.find(x=>x.id==='${u.id}').last=today();save();render()">Done</button><button class="x" onclick="if(confirm('Remove ${esc(u.name).replace(/'/g,'')}?')){S.upkeep=S.upkeep.filter(x=>x.id!=='${u.id}');save();render()}">✕</button></div>`}).join('')}</div>
-  <div class="card"><div class="row"><input id="uname" placeholder="Add one (gutters, pest spray…)"><input id="udays" inputmode="numeric" placeholder="Every __ days" style="max-width:130px"></div><button class="btn wide" onclick="const n=$('#uname').value.trim(),d=parseInt($('#udays').value);if(n&&d>0){S.upkeep.push({id:uid(),name:n,days:d,last:''});save();render()}">Add</button></div>
-  <h2>Projects</h2>
-  <div class="card list">${S.projects.length?S.projects.map(p=>`<div class="item"><input type="checkbox" class="chk" ${p.done?'checked':''} onchange="S.projects.find(x=>x.id==='${p.id}').done=this.checked;save();render()"><div class="grow ${p.done?'done-text':''}">${esc(p.t)}</div><button class="x" onclick="if(confirm('Remove this project?')){S.projects=S.projects.filter(x=>x.id!=='${p.id}');save();render()}">✕</button></div>`).join(''):'<div class="empty">No projects yet.</div>'}</div>
-  <div class="row"><input id="pnew" placeholder="Fix the front door latch"><button class="btn" style="flex:0 0 auto" onclick="const t=$('#pnew').value.trim();if(t){S.projects.push({id:uid(),t,done:false});save();render()}">Add</button></div>
-  <h2>Model numbers and measurements</h2><p class="sub">AC unit, filter sizes, water heater, window sizes, paint colors. Saves as you type.</p>
-  <textarea id="hnotes" style="min-height:160px" placeholder="Return filter: 20x25x1&#10;Condenser model: …" oninput="S.houseNotes=this.value;save()">${esc(S.houseNotes)}</textarea>`;
-}
-
-// ---------- parts ----------
-const PART_LINKS=q=>[
- ['Johnstone Supply','https://www.google.com/search?q='+encodeURIComponent('site:johnstonesupply.com '+q)],
- ['Ferguson HVAC','https://www.google.com/search?q='+encodeURIComponent('site:ferguson.com '+q)],
- ['Carrier Enterprise','https://www.google.com/search?q='+encodeURIComponent('site:carrierenterprise.com '+q)],
- ['Locke Supply','https://www.google.com/search?q='+encodeURIComponent('site:lockesupply.com '+q)],
- ['SupplyHouse.com','https://www.supplyhouse.com/sh/control/search/~SEARCH_STRING='+encodeURIComponent(q)],
- ['Home Depot','https://www.homedepot.com/s/'+encodeURIComponent(q)],
- ["Lowe's",'https://www.lowes.com/search?searchTerm='+encodeURIComponent(q)],
- ['Amazon','https://www.amazon.com/s?k='+encodeURIComponent(q)],
- ['Cross-reference it','https://www.google.com/search?q='+encodeURIComponent(q+' cross reference replacement part number')],
- ['Supply houses near Kyle','https://maps.apple.com/?q='+encodeURIComponent('HVAC supply')+'&near=Kyle,TX'],
-];
-function parts(){
-  return header('Find a part')+`<p class="sub">Say or type the part, the model number, or both.</p>
-  ${talkHTML('pq','')}
-  <textarea id="pq" style="min-height:70px" placeholder="Carrier 45/5 run capacitor 440V" oninput="partLinks()"></textarea>
-  <div class="links" id="plinks"></div>
-  <h2>Recent</h2><div class="card list">${S.parts.length?S.parts.slice(0,12).map((p,i)=>`<div class="item"><div class="grow" onclick="$('#pq').value=${JSON.stringify(p).replace(/"/g,'&quot;')};partLinks()">${esc(p)}</div><button class="x" onclick="S.parts.splice(${i},1);save();render()">✕</button></div>`).join(''):'<div class="empty">Nothing searched yet.</div>'}</div>`;
-}
-function partLinks(){const q=$('#pq').value.trim();$('#plinks').innerHTML=q?PART_LINKS(q).map(([n,u])=>`<a class="btn ghost small" href="${u}" target="_blank" rel="noopener" onclick="rememberPart()">${n}</a>`).join(''):''}
-function rememberPart(){const q=$('#pq').value.trim();if(!q)return;S.parts=[q,...S.parts.filter(x=>x!==q)].slice(0,30);save()}
-
-// ---------- hvac ----------
-const HVAC_PRE="I'm an experienced HVAC tech. Answer like a sharp coworker on the job: straight to the point, specific numbers, steps in order, and say when something needs a code check or the manufacturer's spec. Question: ";
-function hvac(){
-  return header('Ask about HVAC')+`<p class="sub">Tap the circle and ask it like you'd ask a buddy. Then pick where to ask.</p>
-  ${talkHTML('hq','')}
-  <textarea id="hq" style="min-height:90px" placeholder="Goodman heat pump, short cycling in heat mode, R-410A, what do I check first?" oninput="hvacLinks()"></textarea>
-  <div class="links" id="hlinks"></div><p class="sub" id="hhint" style="margin-top:8px">The Ask buttons show up once your question is in the box.</p>
-  <h2>Asked before</h2><div class="card list">${S.hvac.length?S.hvac.slice(0,15).map((p,i)=>`<div class="item"><div class="grow" onclick="$('#hq').value=${JSON.stringify(p).replace(/"/g,'&quot;')};hvacLinks()">${esc(p)}</div><button class="x" onclick="S.hvac.splice(${i},1);save();render()">✕</button></div>`).join(''):'<div class="empty">Nothing yet.</div>'}</div>`;
-}
-function hvacLinks(){const q=$('#hq').value.trim();const full=HVAC_PRE+q;
-  $('#hhint').hidden=!!q;$('#hlinks').innerHTML=q?[['Ask Claude','https://claude.ai/new?q='+encodeURIComponent(full)],['Ask ChatGPT','https://chatgpt.com/?q='+encodeURIComponent(full)],['Search YouTube','https://www.youtube.com/results?search_query='+encodeURIComponent(q)],['Search Google','https://www.google.com/search?q='+encodeURIComponent(q)]].map(([n,u])=>`<a class="btn ${n.startsWith('Ask')?'':'ghost'} small" href="${u}" target="_blank" rel="noopener" onclick="rememberHvac()">${n}</a>`).join(''):''}
-function rememberHvac(){const q=$('#hq').value.trim();if(!q)return;S.hvac=[q,...S.hvac.filter(x=>x!==q)].slice(0,40);save()}
-
-// ---------- longhorns ----------
-function longhorns(){return header('Longhorns 🤘')+`<h2>Football</h2><div class="card" id="fb"><div class="empty">Loading…</div></div><h2>Basketball</h2><div class="card" id="bb"><div class="empty">Loading…</div></div>
-  <a class="btn ghost wide" href="https://texassports.com" target="_blank" rel="noopener">TexasSports.com</a>`}
-async function espn(path){const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/'+path);if(!r.ok)throw new Error(r.status);return (await r.json()).events||[]}
-function gameRow(e){const c=e.competitions[0],me=c.competitors.find(x=>x.team.id==='251'),op=c.competitors.find(x=>x.team.id!=='251');const done=c.status.type.completed;const d=new Date(e.date);
-  const sc=x=>x&&x.score!=null?(typeof x.score==='object'?x.score.displayValue:x.score):'';
-  const where=me.homeAway==='home'?'vs':'at';
-  const tv=(c.broadcasts&&c.broadcasts[0]&&c.broadcasts[0].media&&c.broadcasts[0].media.shortName)||'';
-  const right=done?`<span class="${me.winner?'W':'L'}">${me.winner?'W':'L'} ${sc(me)}-${sc(op)}</span>`:`<span class="meta">${d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})} ${c.status.type.state==='in'?'LIVE':d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}${tv?' · '+tv:''}</span>`;
-  return `<div class="game"><div>${where} <b>${esc(op.team.shortDisplayName||op.team.displayName)}</b></div>${right}</div>`}
-function showSport(el,evs){evs.sort((a,b)=>new Date(a.date)-new Date(b.date));const past=evs.filter(e=>e.competitions[0].status.type.completed).slice(-3).reverse();const next=evs.filter(e=>!e.competitions[0].status.type.completed).slice(0,3);
-  el.innerHTML=(next.length?'<div class="kicker" style="margin:4px 0 6px">Coming up</div>'+next.map(gameRow).join(''):'<div class="empty">No games scheduled right now.</div>')+(past.length?'<div class="kicker" style="margin:14px 0 6px">Last games</div>'+past.map(gameRow).join(''):'')}
-async function loadHorns(){
-  try{const [a,b]=await Promise.all([espn('football/college-football/teams/251/schedule?seasontype=2').catch(()=>[]),espn('football/college-football/teams/251/schedule?seasontype=3').catch(()=>[])]);const seen=new Set();showSport($('#fb'),[...a,...b].filter(e=>!seen.has(e.id)&&seen.add(e.id)))}catch(e){$('#fb').innerHTML='<div class="empty">Could not load the schedule. Check your signal and reopen.</div>'}
-  try{showSport($('#bb'),await espn('basketball/mens-college-basketball/teams/251/schedule'))}catch(e){$('#bb').innerHTML='<div class="empty">Could not load the schedule.</div>'}
-}
-
-// ---------- wish list ----------
-function wish(){
-  return header('Wish list')+`<div class="card list">${S.wish.length?S.wish.map(w=>`<div class="item"><div class="grow"><b>${esc(w.t)}</b><div class="meta">${w.price?'$'+esc(w.price):''}${w.note?(w.price?' · ':'')+esc(w.note):''}${w.url?' · <a href="'+esc(w.url)+'" target="_blank" rel="noopener" style="color:var(--ember)">link</a>':''}</div></div><button class="x" onclick="if(confirm('Take this off your list?')){S.wish=S.wish.filter(x=>x.id!=='${w.id}');save();render()}">✕</button></div>`).join(''):'<div class="empty">Nothing on it yet.</div>'}</div>
-  <div class="card"><label>What is it</label><input id="wt" placeholder="Meat slicer blade sharpener">
-  <div class="row"><div><label>About how much</label><input id="wp" inputmode="decimal" placeholder="$"></div><div><label>Size, color, model</label><input id="wn"></div></div>
-  <label>Link (optional)</label><input id="wu" inputmode="url" placeholder="https://">
-  <button class="btn wide" onclick="const t=$('#wt').value.trim();if(t){S.wish.push({id:uid(),t,price:$('#wp').value.trim().replace(/^\\$/,''),note:$('#wn').value.trim(),url:$('#wu').value.trim()});save();render()}">Add to my list</button></div>
-  ${S.wish.length?`<a class="btn ghost wide" href="${sms("Seth's wish list:\n"+S.wish.map(w=>'- '+w.t+(w.price?' ($'+w.price+')':'')+(w.note?', '+w.note:'')+(w.url?' '+w.url:'')).join('\n'))}">Text my list to Amber</a>`:''}`;
-}
-
-// ---------- backup ----------
-function backup(){return header('Back up')+`<p class="sub">Your stuff lives on this phone. Copy this and text it to Amber (or save it in Notes) so nothing is lost if the phone changes.</p>
-  <textarea id="bk" style="min-height:200px">${esc(JSON.stringify(S))}</textarea>
-  <button class="btn wide" onclick="navigator.clipboard.writeText($('#bk').value).then(()=>this.textContent='Copied',()=>this.textContent='Press and hold the box to copy')">Copy</button>
-  <button class="btn ghost wide" onclick="try{const d=JSON.parse($('#bk').value);if(confirm('Replace everything with what is in the box?')){S=Object.assign(structuredClone(DEF),d);save();go('')}}catch(e){alert('That is not a backup')}">Restore from the box</button>`}
-
-const VIEWS={recipes,dinners,cheaper,house,parts,hvac,longhorns,wish,backup};
-const AFTER={cheaper:calc,longhorns:loadHorns};
-// recipe/<id> route
-const _render=render;render=function(){const v=location.hash.slice(1);if(v.startsWith('recipe/')){stopTalk();app.innerHTML=recipeView(v.slice(7));window.scrollTo(0,0);return}_render()};
-render();
+renderItems();shopLinks();partLinks();hvacLinks();render();showTab(S.tab);
 </script>
 </body></html>

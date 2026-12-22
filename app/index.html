@@ -74,6 +74,8 @@ li.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
   <button data-tab="house" aria-selected="false">🛠️ House</button>
   <button data-tab="parts" aria-selected="false">🔩 Parts</button>
   <button data-tab="hvac" aria-selected="false">❄️ HVAC</button>
+  <span id="customTabs" style="display:contents"></span>
+  <button id="newTab" style="border-style:dashed">＋ New</button>
 </nav>
 <main>
 <section id="ask">
@@ -82,8 +84,9 @@ li.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
   <div class="card">
     <textarea id="askQ" rows="5" placeholder="Like: what's a good brine for a smoked turkey? or: explain a 1031 exchange like I'm five"></textarea>
     <a class="askgo off" id="askGo" target="_blank" rel="noopener">💬 Ask Claude</a>
+    <button class="askgo" id="newCat2" style="background:#fff;color:var(--ink);border:2px dashed var(--line)">＋ Make my own category, right now</button>
     <a class="askgo off" id="buildGo" style="background:#2f6f3e">🛠️ Build this into my app</a>
-    <p class="sub" id="buildNote" style="margin:8px 0 0">Build opens a text to Amber with it filled in. Tap send. It gets built in about 15 minutes and you get a text when it's ready.</p>
+    <p class="sub" id="buildNote" style="margin:8px 0 0">Make my own category gives you a new tab instantly, a list or notes, no help needed. For anything fancier, Build opens a text to Amber with it filled in. Tap send. It gets built in about 15 minutes and you get a text when it's ready.</p>
     <div class="links" id="askLinks" style="grid-template-columns:1fr 1fr 1fr"></div>
   </div>
   <div class="card"><b>Get the Claude app (free)</b><p class="sub" style="margin:4px 0 8px">Ask Claude opens right in it, and it has its own talk mode for long back-and-forth.</p><a class="btn ghost" href="https://apps.apple.com/us/app/claude-by-anthropic/id6473753684" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Claude in the App Store</a></div>
@@ -156,8 +159,18 @@ li.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
   </div>
   <div class="card"><b>Saved answers and notes</b><textarea id="hvacNotes" rows="6" placeholder="Paste anything worth keeping"></textarea></div>
 </section>
+<div id="customSecs"></div>
 </main>
 <div class="heard" id="heard" hidden></div>
+<div class="sheet" id="newSheet" hidden><div class="in">
+  <h3>Make a new category</h3>
+  <div class="sub" style="margin-bottom:10px">It shows up as its own tab right away. Only on your phone.</div>
+  <input id="newName" placeholder="Name it, like Smoker log or Truck">
+  <div style="margin:14px 0 4px;font-weight:600">What kind?</div>
+  <div class="links" style="margin-top:6px"><button class="btn" id="mkList">✅ A list</button><button class="btn ghost" id="mkNotes">📝 Notes</button></div>
+  <p class="sub" style="margin:8px 0 0">A list is things you add and check off. Notes is one big page you write on.</p>
+  <button class="btn ghost" id="newCancel" style="display:block;width:100%;margin-top:14px">Never mind</button>
+</div></div>
 <div class="sheet" id="micHelp" hidden><div class="in" id="micHelpIn"></div></div>
 <div class="talkbar"><button class="rec" id="rec" aria-label="Talk">🎙️</button><div class="talkhint" id="talkHint">Tap the box you want, then tap the button and talk</div></div>
 
@@ -165,16 +178,35 @@ li.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 const $=id=>document.getElementById(id);
 const KEY='the-pit-v1';
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-S=Object.assign({days:{},groceries:[],items:[{n:'',p:'',s:'',u:'oz'},{n:'',p:'',s:'',u:'oz'}],projects:[],upkeep:[],notes:'',parts:[],hvacNotes:'',asks:[],tab:'ask'},S||{});
+S=Object.assign({days:{},groceries:[],items:[{n:'',p:'',s:'',u:'oz'},{n:'',p:'',s:'',u:'oz'}],projects:[],upkeep:[],notes:'',parts:[],hvacNotes:'',asks:[],custom:[],tab:'ask'},S||{});if(!S.custom)S.custom=[];
 if(!S.v2){S.v2=1;S.tab='ask';}if(!S.asks)S.asks=[];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
 const enc=encodeURIComponent;
 
 // tabs
-function showTab(t){S.tab=t;save();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
-  document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==t);window.scrollTo(0,0)}
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function showTab(t){if(t!=='ask'&&!document.getElementById(t))t='ask';S.tab=t;save();document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==t);window.scrollTo(0,0);
+  const sb=document.querySelector('#tabs button[aria-selected="true"]');if(sb)sb.scrollIntoView({inline:'center',block:'nearest'})}
+document.querySelectorAll('#tabs button[data-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+// custom categories he makes himself
+function renderCustom(){const tabs=$('customTabs'),secs=$('customSecs');tabs.replaceChildren();secs.replaceChildren();
+  S.custom.forEach(c=>{const b=el('button',null,(c.type==='list'?'✅ ':'📝 ')+c.name);b.dataset.tab=c.id;b.setAttribute('aria-selected',S.tab===c.id);b.onclick=()=>showTab(c.id);tabs.append(b);
+    const sec=el('section');sec.id=c.id;sec.hidden=S.tab!==c.id;sec.append(el('h2',null,c.name));
+    const card=el('div','card');
+    if(c.type==='list'){const row=el('div','row');const inp=el('input');inp.id='in-'+c.id;inp.placeholder='Add to '+c.name;const add=el('button','btn','Add');
+      const go=()=>{splitItems(inp.value).forEach(t=>c.items.push({t,done:false}));inp.value='';save();renderCustom();showTab(c.id)};add.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};
+      row.append(inp,add);const ul=el('ul','list');checklist(ul,c.items);card.append(row,ul)}
+    else{const ta=el('textarea');ta.id='in-'+c.id;ta.rows=12;ta.placeholder='Write anything here. It saves as you go.';ta.value=c.notes||'';ta.oninput=()=>{c.notes=ta.value;save()};card.append(ta)}
+    const tools=el('div','row');tools.style.marginTop='12px';
+    const ren=el('button','btn ghost small','Rename');ren.onclick=()=>{const n=prompt('New name',c.name);if(n&&n.trim()){c.name=n.trim();save();renderCustom();showTab(c.id)}};
+    const del=el('button','btn ghost small','Delete category');del.onclick=()=>{if(confirm('Delete '+c.name+' and everything in it?')){S.custom=S.custom.filter(x=>x!==c);save();renderCustom();showTab('ask')}};
+    tools.append(ren,del);sec.append(card,tools);secs.append(sec)})}
+function makeCat(type){const n=$('newName').value.trim();if(!n){$('newName').focus();return}const id='c'+Date.now();S.custom.push({id,name:n,type,items:[],notes:''});$('newName').value='';$('newSheet').hidden=true;save();renderCustom();showTab(id)}
+$('newCat2').onclick=()=>$('newTab').onclick();
+$('newTab').onclick=()=>{$('newSheet').hidden=false;setTimeout(()=>$('newName').focus(),50)};
+$('mkList').onclick=()=>makeCat('list');$('mkNotes').onclick=()=>makeCat('notes');$('newCancel').onclick=()=>{$('newSheet').hidden=true};
+$('newSheet').onclick=e=>{if(e.target.id==='newSheet')$('newSheet').hidden=true};
 
 // generic checklist
 function checklist(ul,arr,extra){ul.replaceChildren();arr.forEach((it,i)=>{const li=el('li',it.done?'done':'');const c=el('button','chk','✓');c.onclick=()=>{it.done=!it.done;save();render()};
@@ -241,7 +273,7 @@ $('askQ').oninput=askLinks;
 function chgLink(){const q=$('askQ').value.trim();const b=$('buildGo');b.href='sms:+15128553563&body='+enc('Change for The Pit: '+q);b.classList.toggle('off',!q)}
 $('askQ').addEventListener('input',chgLink);
 
-function render(){
+function render(){if(typeof renderCustom==='function'&&S.custom&&S.custom.length){const t=S.tab;renderCustom();document.querySelectorAll('main section').forEach(x=>x.hidden=x.id!==t);document.querySelectorAll('#tabs button[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t))}
   checklist($('gList'),S.groceries);
   const body='HEB list:\n'+S.groceries.filter(g=>!g.done).map(g=>'- '+g.t).join('\n');$('gText').href='sms:+15128553563&body='+enc(body);
   checklist($('pList'),S.projects);renderUpkeep();
@@ -254,7 +286,7 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let lastBox=null,rec=null,want=false;
 document.addEventListener('focusin',e=>{if(e.target.matches('input:not([type=number]),textarea'))lastBox=e.target});
 const DEFAULT={ask:'askQ',dinners:'gIn',cheaper:'shopQ',house:'pIn',parts:'partQ',hvac:'hvacQ'};
-function target(){const t=lastBox&&!lastBox.closest('section').hidden?lastBox:$(DEFAULT[S.tab]);return t}
+function target(){const t=lastBox&&lastBox.closest('section')&&!lastBox.closest('section').hidden?lastBox:($(DEFAULT[S.tab])||$('in-'+S.tab)||$('askQ'));return t}
 function said(text){const t=target();t.value=(t.value.trim()?t.value.trim()+' ':'')+text.trim();t.dispatchEvent(new Event('input'))}
 function setOn(v){$('rec').classList.toggle('on',v);$('talkHint').textContent=v?'Listening. Tap again when you\'re done.':'Tap the box you want, then tap the button and talk';if(!v)$('heard').hidden=true}
 const STANDALONE=window.navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
@@ -279,6 +311,6 @@ $('rec').onclick=()=>{
 // when he stops talking into the grocery or project box, add it
 $('rec').addEventListener('click',()=>{if(!want){const t=target();if(t.id==='gIn'&&t.value.trim())addGroc();if(t.id==='pIn'&&t.value.trim())addProj()}});
 
-renderItems();askLinks();chgLink();shopLinks();partLinks();hvacLinks();render();showTab(S.tab);
+renderCustom();renderItems();askLinks();chgLink();shopLinks();partLinks();hvacLinks();render();showTab(S.tab);
 </script>
 </body></html>

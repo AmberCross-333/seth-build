@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Build my app">
+<meta name="theme-color" content="#bf5700">
+<meta property="og:title" content="Seth, build your app">
+<meta property="og:description" content="Tap the big button and tell me what you want in your app.">
+<meta property="og:image" content="https://ambercross-333.github.io/seth-build/card.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="apple-touch-icon" href="card.png">
+</head><body>
+<title>Seth, build your app</title>
+<style>
+  :root{color-scheme:light;
+    --bg:#f5f7fa; --card:#ffffff; --line:#d9dfe7; --ink:#14202e; --dim:#5b6878;
+    --ember:#bf5700; --maroon:#bf5700; --on:#fbefe6;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;min-height:100vh}
+  main{max-width:520px;margin:0 auto;padding-block:28px 150px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+  .done{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+  .done .copy{margin:22px auto 0;max-width:460px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;white-space:pre-wrap;color:var(--ink);font-size:15px}
+  .done .act{display:inline-block;margin-top:14px;background:var(--ember);color:#ffffff;border:0;border-radius:14px;padding:14px 20px;font:700 17px/1 -apple-system,system-ui;text-decoration:none}
+  .done .small{color:var(--dim);font-size:14px;margin-top:10px}
+  .kicker{font:600 12px/1 ui-monospace,SFMono-Regular,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ember)}
+  h1{font:800 38px/1.05 -apple-system,"SF Pro Display",system-ui;margin:10px 0 14px;letter-spacing:-.02em}
+  h1 em{font-style:normal;color:var(--ember)}
+  .note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;margin:0 0 28px;color:var(--dim)}
+  .note p{margin:0 0 10px}.note p:last-child{margin:0}
+  .note .sig{color:var(--ink);font-weight:600}
+  h2{font:700 21px/1.2 -apple-system,system-ui;margin:34px 0 6px}
+  .sub{color:var(--dim);margin:0 0 14px;font-size:15px}
+  .grid{display:grid;gap:10px}
+  .idea{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;background:var(--card);border:1.5px solid var(--line);
+    border-radius:16px;padding:14px 14px;color:var(--ink);font:inherit;cursor:pointer;transition:transform .12s,border-color .15s,background .15s}
+  .idea:active{transform:scale(.98)}
+  .idea .ico{font-size:28px;line-height:1;flex:0 0 auto;margin-top:2px}
+  .idea b{display:block;font-size:17px;margin-bottom:3px}
+  .idea span{color:var(--dim);font-size:14.5px}
+  .idea .tick{margin-left:auto;flex:0 0 26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;color:transparent}
+  .idea[aria-pressed=true]{border-color:var(--ember);background:var(--on)}
+  .idea[aria-pressed=true] .tick{background:var(--ember);border-color:var(--ember);color:#ffffff}
+  textarea,input{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:16px;color:var(--ink);
+    font:inherit;padding:14px;outline:none}
+  textarea{min-height:130px;resize:vertical}
+  textarea:focus,input:focus{border-color:var(--ember)}
+  .hint{font-size:13.5px;color:var(--dim);margin-top:8px}
+  .names{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .chip{background:transparent;border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 13px;font:inherit;font-size:15px}
+  .chip[aria-pressed=true]{border-color:var(--ember);color:var(--ember)}
+  .bar{position:fixed;left:0;right:0;bottom:0;padding:14px 20px calc(14px + env(safe-area-inset-bottom));
+    background:linear-gradient(0deg,var(--bg) 60%,transparent)}
+  .bar button{display:block;width:100%;max-width:520px;margin:0 auto;border:0;border-radius:16px;padding:17px;
+    font:700 18px/1 -apple-system,system-ui;background:var(--ember);color:#ffffff}
+  .bar button:disabled{background:#c9d1db;color:#7a8696}
+  .count{text-align:center;color:var(--dim);font-size:13.5px;margin-bottom:8px}
+  .done{text-align:center;padding-top:18vh;padding-bottom:60px}
+  .done h1{font-size:34px}
+  .talkwrap{display:flex;flex-direction:column;align-items:center;margin:6px 0 8px}
+  .rec{width:150px;height:150px;border-radius:50%;border:0;background:var(--ember);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    font:800 17px/1.1 -apple-system,system-ui;box-shadow:0 8px 22px rgba(191,87,0,.35);cursor:pointer}
+  .rec .mic{font-size:52px;line-height:1}
+  .rec:active{transform:scale(.97)}
+  .rec.on{background:#d42c2c;animation:p 1.6s ease-in-out infinite}
+  @keyframes p{0%,100%{box-shadow:0 0 0 0 rgba(212,44,44,.45)}50%{box-shadow:0 0 0 24px rgba(212,44,44,0)}}
+  .clock{font:700 20px/1 ui-monospace,SFMono-Regular,monospace;color:#d42c2c;margin-top:12px;min-height:20px}
+  .talkhint{text-align:center;color:var(--dim);font-size:14.5px;margin:0 0 6px;min-height:1.4em}
+  .heard{background:var(--card);border:1.5px dashed var(--ember);border-radius:16px;padding:12px 14px;margin:6px 0 0;color:var(--ink);font-size:15.5px}
+  .added{color:var(--ember);font-weight:600;font-size:14.5px;margin-top:8px;min-height:1.2em}
+</style>
+<main id="form">
+  <div class="kicker">Merry Christmas, Seth</div>
+  <h1>Your own app.<br><em>You decide what's in it.</em></h1>
+  <div class="talkwrap">
+    <button class="rec" id="talk" type="button"><span class="mic">🎙️</span><span id="talkLabel">Tap to talk</span></button>
+    <div class="clock" id="clock"></div>
+  </div>
+  <p class="talkhint" id="talkHint">Tap the circle and just say what you want in your app. Tap it again when you're done.</p>
+  <div class="heard" id="heard" hidden></div>
+  <textarea id="more" placeholder="Everything you say shows up here. You can type too."></textarea>
+  <div class="added" id="added"></div>
+
+
+  <div class="note">
+    <p>I'm building you your own app, the way Tres built one for Paige. It lives on your phone's home screen, you can talk to it or type to it, and it remembers things so you don't have to.</p>
+    <p>Pick what sounds useful, skip what doesn't, and tell me anything I missed. You can change any of it later by just telling the app.</p>
+    <p class="sig">Love you. Amber</p>
+  </div>
+
+  <h2>Or tap the ideas you want</h2>
+  <p class="sub">Anything you said out loud gets ticked for you.</p>
+  <div class="grid" id="ideas">
+    <button class="idea" data-id="recipes" aria-pressed="false"><div class="ico">📖</div><div><b>Recipe box</b><span>Paste a link (like that teriyaki or the clam linguine) and it saves the recipe clean, no ads, no life story.</span></div><div class="tick">✓</div></button>
+    <button class="idea" data-id="meal-plan" aria-pressed="false"><div class="ico">🍽️</div><div><b>Plan the week's dinners</b><span>Pick what you're cooking and the groceries go straight on the list.</span></div><div class="tick">✓</div></button>
+    <button class="idea" data-id="lists" aria-pressed="false"><div class="ico">🛒</div><div><b>HEB and Costco lists</b><span>Say "add carrots and celery" and it lands on the list Amber shops from.</span></div><div class="tick">✓</div></button>
+    <button class="idea" data-id="pantry" aria-pressed="false"><div class="ico">🧊</div><div><b>"Do we have it?"</b><span>Ask before you drive to the store: spinach, frozen corn, what's in the freezer.</span></div><div class="tick">✓</div></button>
+    <button class="idea" data-id="prices" aria-pressed="false"><div class="ico">🏷️</div><div><b>Is it actually cheaper?</b><span>Checks the real price per unit across stores, and texts you when something you buy goes on sale.</span></div><div class="tick">✓</div></button>
+    <button class="idea" data-id="cook-log" aria-pressed="false"><div class="ico">🔥</div><div><b>Cook log</b><span>What you made, temps and times, how it turned out, so the next one's even better. Smoker and slicer stuff too.</span></div><div class="tick">✓</div></button>
+    <button class="idea" data-id="orders" aria-pressed="false"><div class="ico">🌮</div><div><b>Your usual orders</b><span>Sonic, Taco Bell, breakfast tacos, saved exactly how you like them, for anyone who's picking up.</span></div><div class="tick">✓</div></button>
+    <button class="idea" data-id="house" aria-pressed="false"><div class="ico">🛠️</div><div><b>House projects and upkeep</b><span>Filter changes, the projects list, model numbers and measurements you'll need later.</span></div><div class="tick">✓</div></button>
+    <button class="idea" data-id="parts" aria-pressed="false"><div class="ico">🔩</div><div><b>Find it at a parts warehouse</b><span>Say the part or the model number and it finds which supply house has it in stock, the price, and the part number to ask for.</span></div><div class="tick">✓</div></button>
+    <button class="idea" data-id="hvac" aria-pressed="false"><div class="ico">❄️</div><div><b>Ask me anything about HVAC</b><span>Troubleshooting, specs, refrigerant charts, wiring, codes. Ask it like you'd ask a buddy on the job.</span></div><div class="tick">✓</div></button>
+    <button class="idea" data-id="longhorns" aria-pressed="false"><div class="ico">🤘</div><div><b>Longhorns</b><span>Game times, scores, and a heads-up before kickoff. Hook 'em.</span></div><div class="tick">✓</div></button>
+    <button class="idea" data-id="wishlist" aria-pressed="false"><div class="ico">🎁</div><div><b>Wish list</b><span>Save things you want so the family knows what to get you.</span></div><div class="tick">✓</div></button>
+  </div>
+
+  <h2>What should we call it?</h2>
+  <div class="names" id="names">
+    <button class="chip" aria-pressed="false">Seth's Kitchen</button>
+    <button class="chip" aria-pressed="false">The Pit</button>
+    <button class="chip" aria-pressed="false">Dad's App</button>
+    <button class="chip" aria-pressed="false">Chief</button>
+  </div>
+  <input id="name" placeholder="Or name it yourself">
+</main>
+
+<section class="done" id="done" hidden>
+  <div class="kicker">Got it</div>
+  <h1>Your app is<br><em>getting built.</em></h1>
+  <p class="sub" id="doneMsg">Amber will send you the link when it's ready.</p>
+  <div id="fallback" hidden>
+    <p class="sub">One last tap: send your picks to Amber.</p>
+    <div class="copy" id="copyText"></div>
+    <a class="act" id="smsLink" href="#">Text it to Amber</a>
+    <div class="small">If that button does nothing, tap Copy, then paste it in a text to Amber (512-855-3563).</div>
+    <button class="act" id="copyBtn" type="button">Copy</button>
+  </div>
+</section>
+
+<div class="bar" id="bar">
+  <div class="count" id="count">Pick a few to get started</div>
+  <button id="send" disabled>Build my app</button>
+</div>
+
+<script>
+  const ideas=[...document.querySelectorAll('.idea')], chips=[...document.querySelectorAll('.chip')];
+  const send=document.getElementById('send'), count=document.getElementById('count'), more=document.getElementById('more'), name=document.getElementById('name');
+  function refresh(){
+    const n=ideas.filter(b=>b.getAttribute('aria-pressed')==='true').length;
+    const ok=n>0||more.value.trim().length>0;
+    send.disabled=!ok;
+    count.textContent=n?`${n} picked`:(ok?'Ready when you are':'Pick a few to get started');
+  }
+  ideas.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');refresh()}));
+  chips.forEach(c=>c.addEventListener('click',()=>{chips.forEach(x=>x.setAttribute('aria-pressed','false'));c.setAttribute('aria-pressed','true');name.value=c.textContent}));
+  more.addEventListener('input',refresh);
+  const labels={};ideas.forEach(b=>labels[b.dataset.id]=b.querySelector('b').textContent);
+  const db=null;
+  send.addEventListener('click',async()=>{
+    send.disabled=true;send.textContent='Sending...';
+    const picked=ideas.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.id);
+    const d=new Date(),day=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const answer={picked,anythingElse:more.value.trim(),name:name.value.trim(),day,at:d.getTime()};
+    let saved=false;
+    if(db){try{await db.collection("answers").add?await db.collection("answers").add(answer):await db.doc("answers/a"+answer.at).set(answer);saved=true}catch(e){saved=false}}
+    document.getElementById('form').hidden=true;document.getElementById('bar').hidden=true;
+    document.getElementById('done').hidden=false;window.scrollTo(0,0);
+    if(!saved){
+      const txt="My app picks:\n"+(picked.length?picked.map(p=>"- "+labels[p]).join("\n"):"- (none picked)")+(answer.anythingElse?"\n\nAlso: "+answer.anythingElse:"")+(answer.name?"\n\nName it: "+answer.name:"");
+      document.getElementById('doneMsg').textContent="Almost done.";
+      document.getElementById('copyText').textContent=txt;
+      document.getElementById('smsLink').href="sms:+15128553563&body="+encodeURIComponent(txt);
+      document.getElementById('copyBtn').onclick=async e=>{try{await navigator.clipboard.writeText(txt);e.target.textContent='Copied'}catch(_){e.target.textContent='Press and hold the text to copy'}};
+      document.getElementById('fallback').hidden=false;
+    }
+  });
+  // ---- Talk to add ----
+  const KEYS={recipes:/recipe/i,"meal-plan":/dinner|meal|plan the week|what to cook/i,lists:/\blists?\b|heb|costco|grocer|shopping/i,
+    pantry:/do we have|pantry|freezer|fridge/i,prices:/cheap|price|on sale|deal/i,"cook-log":/smok|cook log|brisket|slicer|grill|temps?\b/i,
+    orders:/sonic|taco bell|order|breakfast taco/i,house:/house|filter|upkeep|home project|projects/i,parts:/\bparts?\b|supply house|warehouse|model number/i,
+    hvac:/hvac|\ba\/?c\b|air condition|refrigerant|furnace|heat pump/i,longhorns:/longhorn|hook ?em|texas football|ut game/i,wishlist:/wish ?list|want for|gift/i};
+  const addedEl=document.getElementById('added');
+  function autoTick(text){
+    const hit=[];
+    for(const b of ideas){const re=KEYS[b.dataset.id];if(re&&re.test(text)&&b.getAttribute('aria-pressed')!=='true'){b.setAttribute('aria-pressed','true');hit.push(labels[b.dataset.id])}}
+    if(hit.length){addedEl.textContent='Ticked for you: '+hit.join(', ')}
+    refresh();saveDraft();
+  }
+  function appendSaid(t){t=(t||'').trim();if(!t)return;more.value=(more.value.trim()?more.value.trim()+' ':'')+t;autoTick(more.value)}
+  const talk=document.getElementById('talk'),talkLabel=document.getElementById('talkLabel'),talkHint=document.getElementById('talkHint'),heard=document.getElementById('heard'),clock=document.getElementById('clock');
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  let rec=null,on=false,want=false,t0=0,tick=null;
+  function showPartial(t){heard.hidden=!t;heard.textContent=t||''}
+  function setOn(v){on=v;talk.classList.toggle('on',v);talkLabel.textContent=v?'Tap when done':'Tap to talk';
+    talkHint.textContent=v?'Listening. Ramble, say everything.':'Tap the circle and just say what you want in your app. Tap it again when you\'re done.';
+    clearInterval(tick);if(v){t0=Date.now();tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);clock.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},500)}else{clock.textContent='';showPartial('')}}
+  function keyboardWay(msg){talkHint.textContent=msg||'Tap the box below, then the 🎙️ on your keyboard and talk.';more.focus()}
+  function startRec(){
+    rec=new SR();rec.lang='en-US';rec.continuous=true;rec.interimResults=true;
+    rec.onresult=ev=>{let interim='';for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];if(r.isFinal)appendSaid(r[0].transcript);else interim+=r[0].transcript}showPartial(interim)};
+    rec.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){want=false;setOn(false);keyboardWay('The mic is off for this page. Tap the box below, then the 🎙️ on your keyboard.')}};
+    rec.onend=()=>{if(want){try{rec.start()}catch(e){want=false;setOn(false)}}else setOn(false)}; // iPhone stops after a pause; keep going until he taps
+    rec.start();
+  }
+  if(!SR){talkHint.textContent='Tap the box below, then the 🎙️ on your keyboard and talk.';}
+  talk.addEventListener('click',()=>{
+    if(!SR){keyboardWay();return}
+    if(on){want=false;try{rec.stop()}catch(e){}setOn(false);return}
+    try{want=true;startRec();setOn(true)}catch(e){want=false;setOn(false);keyboardWay()}
+  });
+  more.addEventListener('input',()=>autoTick(more.value));
+  // ---- keep his taps if the page reloads ----
+  const DK='seth-build-draft';
+  function saveDraft(){try{localStorage.setItem(DK,JSON.stringify({p:ideas.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.id),m:more.value,n:name.value}))}catch(e){}}
+  try{const s=JSON.parse(localStorage.getItem(DK)||'null');if(s){ideas.forEach(b=>{if((s.p||[]).includes(b.dataset.id))b.setAttribute('aria-pressed','true')});if(s.m)more.value=s.m;if(s.n)name.value=s.n;refresh()}}catch(e){}
+  ideas.forEach(b=>b.addEventListener('click',saveDraft));chips.forEach(c=>c.addEventListener('click',saveDraft));name.addEventListener('input',saveDraft);
+  send.addEventListener('click',()=>{try{localStorage.removeItem(DK)}catch(e){}});
+
+</script>
+</body></html>

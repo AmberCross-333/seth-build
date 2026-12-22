@@ -165,10 +165,11 @@ li.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 <div class="sheet" id="newSheet" hidden><div class="in">
   <h3>Make a new category</h3>
   <div class="sub" style="margin-bottom:10px">It shows up as its own tab right away. Only on your phone.</div>
-  <input id="newName" placeholder="Name it, like Smoker log or Truck">
-  <div style="margin:14px 0 4px;font-weight:600">What kind?</div>
-  <div class="links" style="margin-top:6px"><button class="btn" id="mkList">✅ A list</button><button class="btn ghost" id="mkNotes">📝 Notes</button></div>
-  <p class="sub" style="margin:8px 0 0">A list is things you add and check off. Notes is one big page you write on.</p>
+  <div style="font-weight:600;margin-bottom:6px">1. Name it</div>
+  <input id="newName" enterkeyhint="done" placeholder="Like Smoker log or Truck">
+  <div style="margin:16px 0 6px;font-weight:600">2. Pick what kind</div>
+  <div class="links" style="margin-top:0"><button class="btn" id="mkList" aria-pressed="true">✅ List<br><small style="font-weight:400">add & check off</small></button><button class="btn ghost" id="mkNotes" aria-pressed="false">📝 Notes<br><small style="font-weight:400">one page to write on</small></button></div>
+  <button class="askgo" id="mkGo" style="margin-top:16px">Make it</button>
   <button class="btn ghost" id="newCancel" style="display:block;width:100%;margin-top:14px">Never mind</button>
 </div></div>
 <div class="sheet" id="micHelp" hidden><div class="in" id="micHelpIn"></div></div>
@@ -204,8 +205,12 @@ function renderCustom(){const tabs=$('customTabs'),secs=$('customSecs');tabs.rep
     tools.append(ren,del);sec.append(card,tools);secs.append(sec)})}
 function makeCat(type){const n=$('newName').value.trim();if(!n){$('newName').focus();return}const id='c'+Date.now();S.custom.push({id,name:n,type,items:[],notes:''});$('newName').value='';$('newSheet').hidden=true;save();renderCustom();showTab(id)}
 $('newCat2').onclick=()=>$('newTab').onclick();
-$('newTab').onclick=()=>{$('newSheet').hidden=false;setTimeout(()=>$('newName').focus(),50)};
-$('mkList').onclick=()=>makeCat('list');$('mkNotes').onclick=()=>makeCat('notes');$('newCancel').onclick=()=>{$('newSheet').hidden=true};
+$('newTab').onclick=()=>{pickType('list');$('newSheet').hidden=false;setTimeout(()=>$('newName').focus(),50)};
+let newType='list';
+function pickType(t){newType=t;$('mkList').className=t==='list'?'btn':'btn ghost';$('mkNotes').className=t==='notes'?'btn':'btn ghost';$('mkList').setAttribute('aria-pressed',t==='list');$('mkNotes').setAttribute('aria-pressed',t==='notes')}
+$('mkList').onclick=()=>pickType('list');$('mkNotes').onclick=()=>pickType('notes');
+$('mkGo').onclick=()=>{if(!$('newName').value.trim()){$('newName').focus();$('newName').placeholder='Type a name first';return}makeCat(newType)};
+$('newName').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('mkGo').onclick()}};$('newCancel').onclick=()=>{$('newSheet').hidden=true};
 $('newSheet').onclick=e=>{if(e.target.id==='newSheet')$('newSheet').hidden=true};
 
 // generic checklist

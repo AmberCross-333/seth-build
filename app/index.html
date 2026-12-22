@@ -78,20 +78,16 @@ li.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 <main>
 <section id="ask">
   <h2>Ask me anything</h2>
-  <p class="sub">Anything at all, not just HVAC. Say it or type it, then tap Ask Claude. Claude is the AI, made by a company called Anthropic.</p>
+  <p class="sub">Say it or type it. Then pick: a question goes to Claude (the AI, made by Anthropic). Something you want in this app gets built for you.</p>
   <div class="card">
     <textarea id="askQ" rows="5" placeholder="Like: what's a good brine for a smoked turkey? or: explain a 1031 exchange like I'm five"></textarea>
-    <a class="askgo off" id="askGo" target="_blank" rel="noopener">Ask Claude</a>
+    <a class="askgo off" id="askGo" target="_blank" rel="noopener">💬 Ask Claude</a>
+    <a class="askgo off" id="buildGo" style="background:#2f6f3e">🛠️ Build this into my app</a>
+    <p class="sub" id="buildNote" style="margin:8px 0 0">Build opens a text to Amber with it filled in. Tap send. It gets built in about 15 minutes and you get a text when it's ready.</p>
     <div class="links" id="askLinks" style="grid-template-columns:1fr 1fr 1fr"></div>
   </div>
   <div class="card"><b>Get the Claude app (free)</b><p class="sub" style="margin:4px 0 8px">Ask Claude opens right in it, and it has its own talk mode for long back-and-forth.</p><a class="btn ghost" href="https://apps.apple.com/us/app/claude-by-anthropic/id6473753684" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Claude in the App Store</a></div>
   <div class="card"><b>Asked before</b><p class="sub" style="margin:4px 0 0">Tap one to ask it again.</p><ul class="list" id="askHist"></ul></div>
-  <div class="card">
-    <b>Want the app to do something new?</b>
-    <p class="sub" style="margin:4px 0 8px">Say what you want added or changed. It texts it to Amber and it gets built.</p>
-    <textarea id="chgQ" rows="3" placeholder="Like: add a smoker log with meat, temp and time"></textarea>
-    <a class="btn" id="chgGo" style="display:block;text-align:center;text-decoration:none;margin-top:10px">Send my change</a>
-  </div>
 </section>
 
 <section id="dinners" hidden>
@@ -242,8 +238,8 @@ function askLinks(){const q=$('askQ').value.trim();const go=$('askGo');go.href='
   go.onclick=()=>logAsk(q);
   $('askLinks').replaceChildren(...[['ChatGPT','https://chatgpt.com/?q='],['Google it','https://www.google.com/search?q='],['YouTube','https://www.youtube.com/results?search_query=']].map(([t,u])=>{const a=el('a',null,t);a.href=u+enc(q);a.target='_blank';a.rel='noopener';a.onclick=()=>logAsk(q);return a}))}
 $('askQ').oninput=askLinks;
-function chgLink(){const q=$('chgQ').value.trim();$('chgGo').href='sms:+15128553563&body='+enc('Change for The Pit: '+q)}
-$('chgQ').oninput=chgLink;$('chgGo').onclick=()=>{if(!$('chgQ').value.trim())return false;setTimeout(()=>{$('chgQ').value='';chgLink()},1500)};
+function chgLink(){const q=$('askQ').value.trim();const b=$('buildGo');b.href='sms:+15128553563&body='+enc('Change for The Pit: '+q);b.classList.toggle('off',!q)}
+$('askQ').addEventListener('input',chgLink);
 
 function render(){
   checklist($('gList'),S.groceries);

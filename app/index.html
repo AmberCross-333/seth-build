@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="The Pit">
 <meta name="theme-color" content="#bf5700">
@@ -58,6 +57,12 @@ li.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 .talkhint{pointer-events:none;font-size:13.5px;color:var(--dim);margin-top:6px;text-align:center;padding:0 20px}
 .askgo{display:block;width:100%;text-align:center;text-decoration:none;background:var(--ember);color:#fff;border-radius:14px;padding:16px;font-size:19px;font-weight:700;margin-top:10px}
 .askgo.off{opacity:.45;pointer-events:none}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;z-index:20}
+.sheet[hidden]{display:none}
+.sheet .in{background:#fff;width:100%;border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));font-size:17px;max-height:88vh;overflow:auto}
+.sheet h3{margin:0 0 6px;font-size:21px}
+.sheet ol{padding-left:22px;margin:10px 0}.sheet li{margin:0 0 10px;line-height:1.35}
+.sheet .btn{display:block;width:100%;text-align:center;text-decoration:none;margin-top:10px;padding:14px;font-size:17px}
 .heard{position:fixed;left:16px;right:16px;bottom:150px;background:#fff;border:1.5px dashed var(--ember);border-radius:14px;padding:10px 12px;font-size:16px}
 </style>
 </head><body>
@@ -73,12 +78,13 @@ li.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 <main>
 <section id="ask">
   <h2>Ask me anything</h2>
-  <p class="sub">Anything at all, not just HVAC. Tap the round button and say it, then tap Ask Claude.</p>
+  <p class="sub">Anything at all, not just HVAC. Say it or type it, then tap Ask Claude. Claude is the AI, made by a company called Anthropic.</p>
   <div class="card">
     <textarea id="askQ" rows="5" placeholder="Like: what's a good brine for a smoked turkey? or: explain a 1031 exchange like I'm five"></textarea>
     <a class="askgo off" id="askGo" target="_blank" rel="noopener">Ask Claude</a>
     <div class="links" id="askLinks" style="grid-template-columns:1fr 1fr 1fr"></div>
   </div>
+  <div class="card"><b>Get the Claude app (free)</b><p class="sub" style="margin:4px 0 8px">Ask Claude opens right in it, and it has its own talk mode for long back-and-forth.</p><a class="btn ghost" href="https://apps.apple.com/us/app/claude-by-anthropic/id6473753684" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Claude in the App Store</a></div>
   <div class="card"><b>Asked before</b><p class="sub" style="margin:4px 0 0">Tap one to ask it again.</p><ul class="list" id="askHist"></ul></div>
   <div class="card">
     <b>Want the app to do something new?</b>
@@ -156,6 +162,7 @@ li.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 </section>
 </main>
 <div class="heard" id="heard" hidden></div>
+<div class="sheet" id="micHelp" hidden><div class="in" id="micHelpIn"></div></div>
 <div class="talkbar"><button class="rec" id="rec" aria-label="Talk">🎙️</button><div class="talkhint" id="talkHint">Tap the box you want, then tap the button and talk</div></div>
 
 <script>
@@ -254,12 +261,22 @@ const DEFAULT={ask:'askQ',dinners:'gIn',cheaper:'shopQ',house:'pIn',parts:'partQ
 function target(){const t=lastBox&&!lastBox.closest('section').hidden?lastBox:$(DEFAULT[S.tab]);return t}
 function said(text){const t=target();t.value=(t.value.trim()?t.value.trim()+' ':'')+text.trim();t.dispatchEvent(new Event('input'))}
 function setOn(v){$('rec').classList.toggle('on',v);$('talkHint').textContent=v?'Listening. Tap again when you\'re done.':'Tap the box you want, then tap the button and talk';if(!v)$('heard').hidden=true}
+const STANDALONE=window.navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+function help(kind){const H={
+  icon:['The talk button needs Safari','iPhone turns voice off for apps opened from a home screen icon. Fix it once:',['Press and hold The Pit icon, tap Remove App, then Delete from Home Screen.','Open the link Amber texted you. It opens in Safari.','Tap the Share button (square with the arrow), then Add to Home Screen.','Turn OFF the switch that says Open as Web App, then tap Add.','Open The Pit from that icon and tap the round button. Tap Allow both times it asks.']],
+  denied:['Let The Pit use the mic','The mic was turned off for this page. Turn it back on:',['Open the Settings app.','Tap Apps, then Safari.','Tap Microphone and pick Allow.','Come back here and tap the round button again.']],
+  dictation:['Turn on voice typing','Your iPhone has voice typing turned off. Turn it on:',['Open the Settings app.','Tap General, then Keyboard.','Turn on Enable Dictation.','Come back here and tap the round button again.']]}[kind];
+  const b=$('micHelpIn');b.replaceChildren(el('h3',null,H[0]),el('div',null,H[1]));const ol=el('ol');H[2].forEach(x=>ol.append(el('li',null,x)));b.append(ol);
+  const ok=el('button','btn','Got it');ok.onclick=()=>{$('micHelp').hidden=true};
+  const ty=el('button','btn ghost','Just type for now');ty.onclick=()=>{$('micHelp').hidden=true;target().focus()};b.append(ok,ty);$('micHelp').hidden=false}
+$('micHelp').onclick=e=>{if(e.target.id==='micHelp')$('micHelp').hidden=true};
 $('rec').onclick=()=>{
-  if(!SR){const t=target();t.focus();$('talkHint').textContent='Tap the 🎙️ on your keyboard and talk';return}
+  if(STANDALONE&&!want){help('icon');return}
+  if(!SR){help('icon');return}
   if(want){want=false;try{rec.stop()}catch(e){}setOn(false);return}
   rec=new SR();rec.lang='en-US';rec.continuous=true;rec.interimResults=true;
   rec.onresult=ev=>{let interim='';for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];if(r.isFinal)said(r[0].transcript);else interim+=r[0].transcript}$('heard').hidden=!interim;$('heard').textContent=interim};
-  rec.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){want=false;setOn(false);target().focus();$('talkHint').textContent='Mic is off for this page. Tap the 🎙️ on your keyboard instead.'}};
+  rec.onerror=ev=>{if(ev.error==='not-allowed'){want=false;setOn(false);help('denied')}else if(ev.error==='service-not-allowed'){want=false;setOn(false);help(STANDALONE?'icon':'dictation')}};
   rec.onend=()=>{if(want){try{rec.start()}catch(e){want=false;setOn(false)}}else setOn(false)};
   want=true;try{rec.start();setOn(true)}catch(e){want=false;setOn(false)}
 };

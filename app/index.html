@@ -56,19 +56,39 @@ li.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 .rec.on{background:var(--red);animation:p 1.6s ease-in-out infinite}
 @keyframes p{0%,100%{box-shadow:0 0 0 0 rgba(212,44,44,.45)}50%{box-shadow:0 0 0 22px rgba(212,44,44,0)}}
 .talkhint{pointer-events:none;font-size:13.5px;color:var(--dim);margin-top:6px;text-align:center;padding:0 20px}
+.askgo{display:block;width:100%;text-align:center;text-decoration:none;background:var(--ember);color:#fff;border-radius:14px;padding:16px;font-size:19px;font-weight:700;margin-top:10px}
+.askgo.off{opacity:.45;pointer-events:none}
 .heard{position:fixed;left:16px;right:16px;bottom:150px;background:#fff;border:1.5px dashed var(--ember);border-radius:14px;padding:10px 12px;font-size:16px}
 </style>
 </head><body>
-<header><h1>The Pit</h1><p>Seth's app. Tap the round button at the bottom and just talk.</p></header>
+<header><h1>The Pit</h1><p>Seth's app. Ask anything, or tap the round button and just talk.</p></header>
 <nav id="tabs">
-  <button data-tab="dinners" aria-selected="true">🍽️ Dinners</button>
+  <button data-tab="ask" aria-selected="true">💬 Ask</button>
+  <button data-tab="dinners" aria-selected="false">🍽️ Dinners</button>
   <button data-tab="cheaper" aria-selected="false">🏷️ Cheaper?</button>
   <button data-tab="house" aria-selected="false">🛠️ House</button>
   <button data-tab="parts" aria-selected="false">🔩 Parts</button>
   <button data-tab="hvac" aria-selected="false">❄️ HVAC</button>
 </nav>
 <main>
-<section id="dinners">
+<section id="ask">
+  <h2>Ask me anything</h2>
+  <p class="sub">Anything at all, not just HVAC. Tap the round button and say it, then tap Ask Claude.</p>
+  <div class="card">
+    <textarea id="askQ" rows="5" placeholder="Like: what's a good brine for a smoked turkey? or: explain a 1031 exchange like I'm five"></textarea>
+    <a class="askgo off" id="askGo" target="_blank" rel="noopener">Ask Claude</a>
+    <div class="links" id="askLinks" style="grid-template-columns:1fr 1fr 1fr"></div>
+  </div>
+  <div class="card"><b>Asked before</b><p class="sub" style="margin:4px 0 0">Tap one to ask it again.</p><ul class="list" id="askHist"></ul></div>
+  <div class="card">
+    <b>Want the app to do something new?</b>
+    <p class="sub" style="margin:4px 0 8px">Say what you want added or changed. It texts it to Amber and it gets built.</p>
+    <textarea id="chgQ" rows="3" placeholder="Like: add a smoker log with meat, temp and time"></textarea>
+    <a class="btn" id="chgGo" style="display:block;text-align:center;text-decoration:none;margin-top:10px">Send my change</a>
+  </div>
+</section>
+
+<section id="dinners" hidden>
   <h2>This week's dinners</h2>
   <p class="sub">Say or type what you're cooking each night. Groceries go on the list below.</p>
   <div class="card" id="days"></div>
@@ -142,7 +162,8 @@ li.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
 const $=id=>document.getElementById(id);
 const KEY='the-pit-v1';
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-S=Object.assign({days:{},groceries:[],items:[{n:'',p:'',s:'',u:'oz'},{n:'',p:'',s:'',u:'oz'}],projects:[],upkeep:[],notes:'',parts:[],hvacNotes:'',tab:'dinners'},S||{});
+S=Object.assign({days:{},groceries:[],items:[{n:'',p:'',s:'',u:'oz'},{n:'',p:'',s:'',u:'oz'}],projects:[],upkeep:[],notes:'',parts:[],hvacNotes:'',asks:[],tab:'ask'},S||{});
+if(!S.v2){S.v2=1;S.tab='ask';}if(!S.asks)S.asks=[];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
 const enc=encodeURIComponent;
@@ -208,10 +229,20 @@ function hvacLinks(){const q=$('hvacQ').value.trim();const p='I work in HVAC. '+
   Object.assign(el('a',null,'YouTube'),{href:'https://www.youtube.com/results?search_query='+enc(q),target:'_blank',rel:'noopener'}))}
 $('hvacQ').oninput=hvacLinks;$('hvacNotes').value=S.hvacNotes;$('hvacNotes').oninput=()=>{S.hvacNotes=$('hvacNotes').value;save()};
 
+// ask anything
+function logAsk(q){if(!q)return;S.asks=[q,...S.asks.filter(x=>x!==q)].slice(0,25);save();render()}
+function askLinks(){const q=$('askQ').value.trim();const go=$('askGo');go.href='https://claude.ai/new?q='+enc(q);go.classList.toggle('off',!q);
+  go.onclick=()=>logAsk(q);
+  $('askLinks').replaceChildren(...[['ChatGPT','https://chatgpt.com/?q='],['Google it','https://www.google.com/search?q='],['YouTube','https://www.youtube.com/results?search_query=']].map(([t,u])=>{const a=el('a',null,t);a.href=u+enc(q);a.target='_blank';a.rel='noopener';a.onclick=()=>logAsk(q);return a}))}
+$('askQ').oninput=askLinks;
+function chgLink(){const q=$('chgQ').value.trim();$('chgGo').href='sms:+15128553563&body='+enc('Change for The Pit: '+q)}
+$('chgQ').oninput=chgLink;$('chgGo').onclick=()=>{if(!$('chgQ').value.trim())return false;setTimeout(()=>{$('chgQ').value='';chgLink()},1500)};
+
 function render(){
   checklist($('gList'),S.groceries);
   const body='HEB list:\n'+S.groceries.filter(g=>!g.done).map(g=>'- '+g.t).join('\n');$('gText').href='sms:+15128553563&body='+enc(body);
   checklist($('pList'),S.projects);renderUpkeep();
+  $('askHist').replaceChildren(...S.asks.map((q,i)=>{const li=el('li');const t=el('span','t',q);t.onclick=()=>{$('askQ').value=q;askLinks();window.scrollTo(0,0)};const x=el('button','x','×');x.onclick=()=>{S.asks.splice(i,1);save();render()};li.append(t,x);return li}));
   $('partHist').replaceChildren(...S.parts.map(p=>{const li=el('li');const t=el('span','t',p.t);t.onclick=()=>{$('partQ').value=p.t;partLinks()};li.append(t);return li}));
 }
 
@@ -219,7 +250,7 @@ function render(){
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let lastBox=null,rec=null,want=false;
 document.addEventListener('focusin',e=>{if(e.target.matches('input:not([type=number]),textarea'))lastBox=e.target});
-const DEFAULT={dinners:'gIn',cheaper:'shopQ',house:'pIn',parts:'partQ',hvac:'hvacQ'};
+const DEFAULT={ask:'askQ',dinners:'gIn',cheaper:'shopQ',house:'pIn',parts:'partQ',hvac:'hvacQ'};
 function target(){const t=lastBox&&!lastBox.closest('section').hidden?lastBox:$(DEFAULT[S.tab]);return t}
 function said(text){const t=target();t.value=(t.value.trim()?t.value.trim()+' ':'')+text.trim();t.dispatchEvent(new Event('input'))}
 function setOn(v){$('rec').classList.toggle('on',v);$('talkHint').textContent=v?'Listening. Tap again when you\'re done.':'Tap the box you want, then tap the button and talk';if(!v)$('heard').hidden=true}
@@ -235,6 +266,6 @@ $('rec').onclick=()=>{
 // when he stops talking into the grocery or project box, add it
 $('rec').addEventListener('click',()=>{if(!want){const t=target();if(t.id==='gIn'&&t.value.trim())addGroc();if(t.id==='pIn'&&t.value.trim())addProj()}});
 
-renderItems();shopLinks();partLinks();hvacLinks();render();showTab(S.tab);
+renderItems();askLinks();chgLink();shopLinks();partLinks();hvacLinks();render();showTab(S.tab);
 </script>
 </body></html>
